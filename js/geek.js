@@ -177,7 +177,7 @@
       s.setAttribute('data-category-id', g.categoryId);
       s.setAttribute('data-mapping', 'pathname');
       s.setAttribute('data-strict', '0');
-      s.setAttribute('data-reactions-enabled', '1');
+      s.setAttribute('data-reactions-enabled', '0');
       s.setAttribute('data-emit-metadata', '0');
       s.setAttribute('data-input-position', 'top');
       s.setAttribute('data-theme', themeUrl(isDark()));
