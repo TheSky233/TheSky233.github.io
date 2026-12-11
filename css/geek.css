@@ -530,7 +530,7 @@ html[theme='dark'] .geek-markdown code { color: #4ec9b0; }
   font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace;
 }
 .geek-markdown figure.highlight table { width: 100%; margin: 0; border-collapse: collapse; }
-.geek-markdown figure.highlight td { border: none; padding: 0; }
+.geek-markdown figure.highlight td { border: none; padding: 0; vertical-align: top; }
 .geek-markdown figure.highlight pre {
   margin: 0;
   background: none;
@@ -541,7 +541,7 @@ html[theme='dark'] .geek-markdown code { color: #4ec9b0; }
   white-space: pre;
   font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 22px;
   color: #abb2bf;
 }
 .geek-markdown figure.highlight .gutter pre {
