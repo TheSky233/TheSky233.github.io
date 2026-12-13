@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【学习笔记】平衡树Splay | TheSky233&#39;s Blog</title>
+  <meta name="description" content="">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="description" content="【学习笔记】Splay$\texttt{0x01}$ 前言Splay 树（伸展树）由 Daniel Sleator 和 Robert Tarjan 于 1985 年发明。它凭借旋转可以有 $O(\log n) $ 插入，删除等的较优秀的时间复杂度。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【学习笔记】平衡树Splay">
+<meta property="og:url" content="https://thesky233.github.io/2024/03/02/splay-tree-algorithm/index.html">
+<meta property="og:site_name" content="TheSky233&#39;s Blog">
+<meta property="og:description" content="【学习笔记】Splay$\texttt{0x01}$ 前言Splay 树（伸展树）由 Daniel Sleator 和 Robert Tarjan 于 1985 年发明。它凭借旋转可以有 $O(\log n) $ 插入，删除等的较优秀的时间复杂度。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.luogu.com.cn/upload/image_hosting/fidn2iln.png">
+<meta property="article:published_time" content="2024-03-01T19:52:47.000Z">
+<meta property="article:modified_time" content="2024-03-01T19:54:47.908Z">
+<meta property="article:author" content="TheSky233">
+<meta property="article:tag" content="tree">
+<meta property="article:tag" content="Splay">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.luogu.com.cn/upload/image_hosting/fidn2iln.png">
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="/css/geek.css?v=1797133214314">
+  <script>
+    try {
+      if (localStorage.getItem('geek-theme') === 'dark') {
+        document.documentElement.setAttribute('theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+<meta name="generator" content="Hexo 7.1.1"></head>
+<body>
+<div class="geek-home">
+
+  <aside class="geek-left">
+    <a class="geek-logo" href="/">TheSky233</a>
+    <nav class="geek-nav">
+      
+        <a href="/" style="--icon-color: #0984e3">
+          <i class="fa fa-home"></i><span>首页</span>
+        </a>
+      
+        <a href="/archives/" style="--icon-color: #00d1b2">
+          <i class="fa fa-archive"></i><span>归档</span>
+        </a>
+      
+        <a href="/tags/" style="--icon-color: #ff6b81">
+          <i class="fa fa-tags"></i><span>标签</span>
+        </a>
+      
+        <a href="/categories/" style="--icon-color: #10ac84">
+          <i class="fa fa-th"></i><span>分类</span>
+        </a>
+      
+    </nav>
+    <div class="geek-left-links">
+      
+        <a href="https://github.com/TheSky233/" target="_blank" rel="noopener" title="GitHub">
+          <i class="fab fa-github"></i><span>GitHub</span>
+        </a>
+      
+        <a href="https://www.luogu.com.cn/user/501865" target="_blank" rel="noopener" title="洛谷">
+          <i class="fa fa-code"></i><span>洛谷</span>
+        </a>
+      
+        <a href="https://space.bilibili.com/3493113207196380" target="_blank" rel="noopener" title="Bilibili">
+          <i class="fa fa-tv"></i><span>Bilibili</span>
+        </a>
+      
+        <a href="mailto:1602458048@qq.com" target="_blank" rel="noopener" title="E-Mail">
+          <i class="fa fa-envelope"></i><span>E-Mail</span>
+        </a>
+      
+    </div>
+  </aside>
+
+  <div class="geek-main">
+    <div class="geek-topbar">
+      <div class="geek-search">
+        <i class="fa fa-search"></i>
+        <input id="geek-search-input" type="search" placeholder="search..." autocomplete="off">
+        <div id="geek-search-results" class="geek-search-results" hidden></div>
+      </div>
+      <div class="geek-topbar-icons">
+        <a href="mailto:1602458048@qq.com" title="E-Mail"><i class="fa fa-envelope"></i></a>
+        <a href="/archives/" title="归档"><i class="fa fa-chart-bar"></i></a>
+        <a href="https://github.com/TheSky233/" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+    <div class="geek-banner" style="--banner-url: url('/images/banner.jpg')">
+      <p class="geek-signature" id="geek-signature"><span id="geek-sig-text">And in that light, I find deliverance.</span><span class="geek-caret" aria-hidden="true"></span></p>
+      <img class="geek-avatar" src="/images/avatar.webp" alt="TheSky233">
+      <div class="geek-banner-meta">
+        <span class="geek-banner-name">TheSky233</span>
+        <span class="geek-banner-stats">
+          日志 20 · 分类 5 · 标签 13
+        </span>
+      </div>
+    </div>
+
+    <div class="geek-tabs">
+      <a href="/" class="">全部</a>
+      
+        <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a>
+      
+        <a href="/categories/%E6%B8%B8%E8%AE%B0/">游记</a>
+      
+        <a href="/categories/%E7%94%9F%E6%B4%BB/">生活</a>
+      
+        <a href="/categories/%E7%AE%97%E6%B3%95/">算法</a>
+      
+        <a href="/categories/%E9%80%80%E5%BD%B9/">退役</a>
+      
+    </div>
+
+    <div class="geek-content">
+      <article class="geek-article">
+  <h1 class="geek-article-title">【学习笔记】平衡树Splay</h1>
+  <div class="geek-article-meta">
+    <span><i class="fa fa-calendar"></i> 2024-03-02</span>
+    
+      <span><i class="fa fa-folder"></i>
+        
+          <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a>
+        
+      </span>
+    
+    <span><i class="fa fa-file-word"></i> 2,581 字</span>
+    <span><i class="fa fa-clock"></i> ≈ 14 分钟</span>
+  </div>
+
+  <div class="geek-markdown"><h1 id="【学习笔记】Splay"><a href="#【学习笔记】Splay" class="headerlink" title="【学习笔记】Splay"></a>【学习笔记】Splay</h1><h2 id="texttt-0x01-前言"><a href="#texttt-0x01-前言" class="headerlink" title="$\texttt{0x01}$ 前言"></a>$\texttt{0x01}$ 前言</h2><p>Splay 树（伸展树）由 <em>Daniel Sleator</em> 和 <em>Robert Tarjan</em> 于 1985 年发明。它凭借旋转可以有 $O(\log n) $ 插入，删除等的较优秀的时间复杂度。</p>
+<span id="more"></span>
+<p>前置芝士：<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P5076">普通二叉排序树</a>。</p>
+<p>推荐博客：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/artalter/p/15916693.html">https://www.cnblogs.com/artalter/p/15916693.html</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/artalter/p/15922513.html">https://www.cnblogs.com/artalter/p/15922513.html</a></li>
+</ul>
+<h2 id="texttt-0x02-如何构造一棵-Splay"><a href="#texttt-0x02-如何构造一棵-Splay" class="headerlink" title="$\texttt{0x02}$ 如何构造一棵 Splay"></a>$\texttt{0x02}$ 如何构造一棵 Splay</h2><p>我们定义一个结构体：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> val(x) t[x].val</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ls(x) t[x].ch[0]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> rs(x) t[x].ch[1]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> son(x,nxt) t[x].ch[nxt]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> fa(x) t[x].fa</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> cnt(x) t[x].cnt</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> siz(x) t[x].siz</span></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">node</span>&#123;</span><br><span class="line">	<span class="type">int</span> val,fa,ch[<span class="number">2</span>],siz,cnt;</span><br><span class="line">&#125;t[N];</span><br><span class="line"><span class="type">int</span> root,tot;</span><br></pre></td></tr></table></figure>
+<p><img src="https://cdn.luogu.com.cn/upload/image_hosting/fidn2iln.png" alt=""></p>
+<p>其中构造一个新节点的函数长这样：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">newPoint</span><span class="params">(<span class="type">int</span> val,<span class="type">int</span> fa,<span class="type">int</span> nxt)</span></span>&#123; <span class="comment">//值为val，父节点为fa，为fa的nxt儿子</span></span><br><span class="line">	tot++;</span><br><span class="line">	<span class="built_in">fa</span>(tot)=fa; <span class="built_in">cnt</span>(tot)=<span class="built_in">siz</span>(tot)=<span class="number">1</span>; <span class="built_in">val</span>(tot)=val;</span><br><span class="line">	<span class="built_in">son</span>(fa,nxt)=tot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x03-which-pushup-connect"><a href="#texttt-0x03-which-pushup-connect" class="headerlink" title="$\texttt{0x03}$ which / pushup / connect"></a>$\texttt{0x03}$ which / pushup / connect</h2><p>which 的作用是判断 $x$ 是其父节点的左节点（$0$）还是右节点（$1$），代码很好写：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">bool</span> <span class="title">which</span><span class="params">(<span class="type">int</span> x)</span></span>&#123;</span><br><span class="line">	<span class="keyword">return</span> <span class="built_in">rs</span>(<span class="built_in">fa</span>(x))==x;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<hr>
+<p>pushup 的作用是维护当前节点的 $siz$ 信息，和线段树的 pushup 性质差不多，代码：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">pushup</span><span class="params">(<span class="type">int</span> x)</span></span>&#123;</span><br><span class="line">	<span class="built_in">siz</span>(x)=<span class="built_in">siz</span>(<span class="built_in">ls</span>(x))+<span class="built_in">siz</span>(<span class="built_in">rs</span>(x))+<span class="built_in">cnt</span>(x);<span class="comment">//记得加上当前节点的cnt</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<hr>
+<p>connect 的作用是把 $x$ 变成 $y$ 的 $nxt$ 儿子，无需考虑覆盖的问题，代码也很简洁：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">connect</span><span class="params">(<span class="type">int</span> x,<span class="type">int</span> y,<span class="type">int</span> nxt)</span></span>&#123;</span><br><span class="line">	<span class="built_in">son</span>(y,nxt)=x;</span><br><span class="line">	<span class="built_in">fa</span>(x)=y;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x04-rotate"><a href="#texttt-0x04-rotate" class="headerlink" title="$\texttt{0x04}$ rotate"></a>$\texttt{0x04}$ rotate</h2><p>Splay 的核心操作：旋转。</p>
+<p>放两张动图：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://img-blog.csdnimg.cn/babb1808c3074a609a38b1c133d15eb8.gif">https://img-blog.csdnimg.cn/babb1808c3074a609a38b1c133d15eb8.gif</a></li>
+</ul>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://img-blog.csdnimg.cn/ec000101379a4fe4b686ecd68b97f05a.gif">https://img-blog.csdnimg.cn/ec000101379a4fe4b686ecd68b97f05a.gif</a></li>
+</ul>
+<p>我们会发现：右旋时，E 节点要到 S 节点的位置上，那么 E 节点的右儿子因为它 $\ge E$ 且 $\le S$，所以只能放在 S 节点的左儿子，然后要改变 E 和 S 的父子关系。最后别忘了因为有旋转，所以要<strong>自下而上</strong>更新节点信息。</p>
+<p>左旋同理。</p>
+<p>代码：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">rotate</span><span class="params">(<span class="type">int</span> x)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> y=<span class="built_in">fa</span>(x),z=<span class="built_in">fa</span>(y);</span><br><span class="line">	<span class="type">int</span> fx=<span class="built_in">which</span>(x),fy=<span class="built_in">which</span>(y);</span><br><span class="line">	</span><br><span class="line">	<span class="built_in">connect</span>(<span class="built_in">son</span>(x,fx^<span class="number">1</span>),y,fx); <span class="comment">//如果x是左儿子，改变它右儿子的位置，反之同理</span></span><br><span class="line">	<span class="built_in">connect</span>(y,x,fx^<span class="number">1</span>); <span class="comment">//把y接到x的缺失的那一棵子树上</span></span><br><span class="line">	<span class="built_in">connect</span>(x,z,fy); <span class="comment">//把x接到y的父节点上去</span></span><br><span class="line">	</span><br><span class="line">	<span class="built_in">pushup</span>(y); <span class="built_in">pushup</span>(x); <span class="comment">//别搞错顺序</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x05-splay"><a href="#texttt-0x05-splay" class="headerlink" title="$\texttt{0x05}$ splay"></a>$\texttt{0x05}$ splay</h2><p>Splay 树保证时间复杂度正确的核心操作，把 $x$ 转到 $y$ 的位置（$y$ 通常为 $root$）。</p>
+<p>有几点结论，难证但好记：</p>
+<ul>
+<li>若 $fa(x)=y$，则单旋 $x$。</li>
+<li>若 $x$、$fa(x)$、$fa\left(fa(x)\right)$ 不在一条线上，则先单旋 $fa(x)$，再单旋 $x$。</li>
+<li>否则旋转两次 $x$。</li>
+</ul>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">splay</span><span class="params">(<span class="type">int</span> x,<span class="type">int</span> y)</span></span>&#123;</span><br><span class="line">	y=<span class="built_in">fa</span>(y); <span class="comment">//避免x=y时出现的错误</span></span><br><span class="line">	<span class="keyword">while</span>(<span class="built_in">fa</span>(x)!=y)&#123;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">fa</span>(<span class="built_in">fa</span>(x))==y) <span class="comment">// Case 1</span></span><br><span class="line">			<span class="built_in">rotate</span>(x);</span><br><span class="line">		<span class="keyword">else</span> <span class="keyword">if</span>(<span class="built_in">which</span>(x)==<span class="built_in">which</span>(<span class="built_in">fa</span>(x))) <span class="comment">// Case 2</span></span><br><span class="line">			<span class="built_in">rotate</span>(<span class="built_in">fa</span>(x)), <span class="built_in">rotate</span>(x);</span><br><span class="line">		<span class="keyword">else</span> <span class="comment">// Case 3</span></span><br><span class="line">			<span class="built_in">rotate</span>(x), <span class="built_in">rotate</span>(x);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">if</span>(y==<span class="number">0</span>)&#123; <span class="comment">// 如果y是根，把根变为x</span></span><br><span class="line">		root=x;</span><br><span class="line">		<span class="built_in">connect</span>(x,<span class="number">0</span>,<span class="number">1</span>);</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x06-insert"><a href="#texttt-0x06-insert" class="headerlink" title="$\texttt{0x06}$ insert"></a>$\texttt{0x06}$ insert</h2><p>与普通的二叉排序树基本一致。</p>
+<ul>
+<li>如果树中已经有值了，则 $cnt \gets cnt+1$。</li>
+<li>如果找到最后都没有值，建个新节点。</li>
+</ul>
+<p>记得最后要 splay 一下，把这个点转到根节点。</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">insert</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">	<span class="keyword">if</span>(root==<span class="number">0</span>)&#123;</span><br><span class="line">		<span class="built_in">newPoint</span>(val,<span class="number">0</span>,<span class="number">1</span>);</span><br><span class="line">		root=tot;</span><br><span class="line">		<span class="keyword">return</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="type">int</span> now=root;</span><br><span class="line">	<span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">		<span class="built_in">siz</span>(now)++;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">val</span>(now)==val)&#123;</span><br><span class="line">			<span class="built_in">cnt</span>(now)++;</span><br><span class="line">			<span class="built_in">splay</span>(now,root);</span><br><span class="line">			<span class="keyword">return</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="type">int</span> nxt=<span class="built_in">val</span>(now)&lt;val, son=<span class="built_in">son</span>(now,nxt);</span><br><span class="line">		<span class="keyword">if</span>(!son)&#123;</span><br><span class="line">			<span class="built_in">newPoint</span>(val,now,nxt);</span><br><span class="line">			<span class="built_in">splay</span>(tot,root);</span><br><span class="line">			<span class="keyword">return</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		now=son;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x07-find"><a href="#texttt-0x07-find" class="headerlink" title="$\texttt{0x07}$ find"></a>$\texttt{0x07}$ find</h2><p>这一步操作是找到树中值为 $val$ 的节点，并把它旋转到根节点，为 delete 操作做准备。</p>
+<p>与普通二叉排序树也基本一致。</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">find</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> now=root;</span><br><span class="line">	<span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">		<span class="keyword">if</span>(!now)</span><br><span class="line">			<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">val</span>(now)==val)&#123;</span><br><span class="line">			<span class="built_in">splay</span>(now,root);</span><br><span class="line">			<span class="keyword">return</span> now;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="type">int</span> nxt=<span class="built_in">val</span>(now)&lt;val, son=<span class="built_in">son</span>(now,nxt);</span><br><span class="line">		now=son;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x08-delete"><a href="#texttt-0x08-delete" class="headerlink" title="$\texttt{0x08}$ delete"></a>$\texttt{0x08}$ delete</h2><p>目的是删除树中值为 $val$ 的节点。</p>
+<p>先 find 这个节点，让他转到根，然后分类讨论。</p>
+<ol>
+<li><p>树中没有值为 $val$ 的节点，删了个寂寞。</p>
+</li>
+<li><p>树中值为 $val$ 的节点有不止一个（即 $cnt \ge 2$），让 $cnt \gets cnt-1$ 即可。</p>
+</li>
+<li><p>这个节点没有左儿子（即根节点只有右子树），把右儿子设为根就行了。</p>
+</li>
+<li><p>这个节点没有右儿子（即根节点只有左子树），把左儿子设为根就行了。</p>
+</li>
+<li><p>这个节点（设为 $x$）有左右儿子，把它的左子树中值最大的（设为 $y$）splay 到根，然后现在的 Splay 树的根就是 $y$，左子树是原来的除 $y$ 之外的左子树，右子树是 $x$ 和之前的右子树。把之前的右子树 connect 到根就行了。</p>
+</li>
+</ol>
+<p>注意：这里的删除操作都<strong>没有回收编号</strong>。</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">delet</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> now=<span class="built_in">find</span>(val);</span><br><span class="line">	<span class="keyword">if</span>(!now) <span class="keyword">return</span>;</span><br><span class="line">	<span class="keyword">if</span>(<span class="built_in">cnt</span>(now)&gt;<span class="number">1</span>)&#123;</span><br><span class="line">		<span class="built_in">cnt</span>(now)--; <span class="built_in">siz</span>(now)--;</span><br><span class="line">		<span class="keyword">return</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">if</span>(!<span class="built_in">ls</span>(now) &amp;&amp; !<span class="built_in">rs</span>(now))&#123;</span><br><span class="line">		root=<span class="number">0</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">else</span> <span class="keyword">if</span>(!<span class="built_in">ls</span>(now))&#123;</span><br><span class="line">		root=<span class="built_in">rs</span>(root);</span><br><span class="line">		<span class="built_in">fa</span>(root)=<span class="number">0</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">else</span> <span class="keyword">if</span>(!<span class="built_in">rs</span>(now))&#123;</span><br><span class="line">		root=<span class="built_in">ls</span>(root);</span><br><span class="line">		<span class="built_in">fa</span>(root)=<span class="number">0</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">else</span>&#123;</span><br><span class="line">		<span class="type">int</span> pos=<span class="built_in">ls</span>(now);</span><br><span class="line">		<span class="keyword">while</span>(<span class="built_in">rs</span>(pos)) pos=<span class="built_in">rs</span>(pos);</span><br><span class="line">		</span><br><span class="line">		<span class="built_in">splay</span>(pos,root);</span><br><span class="line">		<span class="built_in">connect</span>(<span class="built_in">rs</span>(now),pos,<span class="number">1</span>);</span><br><span class="line">		<span class="built_in">pushup</span>(pos);</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x09-rnk-amp-find-k"><a href="#texttt-0x09-rnk-amp-find-k" class="headerlink" title="$\texttt{0x09}$ rnk &amp; find_k"></a>$\texttt{0x09}$ rnk &amp; find_k</h2><p>rnk 是返回值为 $val$ 的数在树中的排名，find_k 是找到树中排名为 k 的数。</p>
+<p>与二叉排序树基本完全相同。<strong>记得最后要把节点 splay 到根。</strong></p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">rnk</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> now=root,s=<span class="number">0</span>;</span><br><span class="line">	<span class="keyword">while</span>(now)&#123;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">val</span>(now)==val)&#123;</span><br><span class="line">			<span class="built_in">splay</span>(now,root);</span><br><span class="line">			<span class="keyword">return</span> <span class="built_in">siz</span>(<span class="built_in">ls</span>(now))+<span class="number">1</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">val</span>(now)&lt;val)&#123;</span><br><span class="line">			s+=<span class="built_in">siz</span>(<span class="built_in">ls</span>(now))+<span class="built_in">cnt</span>(now);</span><br><span class="line">			now=<span class="built_in">rs</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			now=<span class="built_in">ls</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">return</span> s+<span class="number">1</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find_k</span><span class="params">(<span class="type">int</span> k)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> now=root;</span><br><span class="line">	<span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">		<span class="type">int</span> used=<span class="built_in">siz</span>(now)-<span class="built_in">siz</span>(<span class="built_in">rs</span>(now));</span><br><span class="line">		<span class="keyword">if</span>(k&gt;<span class="built_in">siz</span>(<span class="built_in">ls</span>(now)) &amp;&amp; k&lt;=used)&#123;</span><br><span class="line">			<span class="keyword">break</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(k&gt;=used)&#123;</span><br><span class="line">			k-=used;</span><br><span class="line">			now=<span class="built_in">rs</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			now=<span class="built_in">ls</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="built_in">splay</span>(now,root);</span><br><span class="line">	<span class="keyword">return</span> <span class="built_in">val</span>(now);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x0A-lower-amp-upper"><a href="#texttt-0x0A-lower-amp-upper" class="headerlink" title="$\texttt{0x0A}$ lower &amp; upper"></a>$\texttt{0x0A}$ lower &amp; upper</h2><p>返回值为 $val$ 的数的前驱和后继。</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">lower</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> ans=<span class="number">-2147483647</span>;</span><br><span class="line">	<span class="type">int</span> now=root;</span><br><span class="line">	<span class="keyword">while</span>(now)&#123;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">val</span>(now)&lt;val &amp;&amp; <span class="built_in">val</span>(now)&gt;ans)&#123;</span><br><span class="line">			ans=<span class="built_in">val</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(val&gt;<span class="built_in">val</span>(now))&#123;</span><br><span class="line">			now=<span class="built_in">rs</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			now=<span class="built_in">ls</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">upper</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">	<span class="type">int</span> ans=<span class="number">2147483647</span>;</span><br><span class="line">	<span class="type">int</span> now=root;</span><br><span class="line">	<span class="keyword">while</span>(now)&#123;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">val</span>(now)&gt;val &amp;&amp; <span class="built_in">val</span>(now)&lt;ans)&#123;</span><br><span class="line">			ans=<span class="built_in">val</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(val&lt;<span class="built_in">val</span>(now))&#123;</span><br><span class="line">			now=<span class="built_in">ls</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			now=<span class="built_in">rs</span>(now);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="texttt-0x0B-完整代码"><a href="#texttt-0x0B-完整代码" class="headerlink" title="$\texttt{0x0B}$ 完整代码"></a>$\texttt{0x0B}$ 完整代码</h2><figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">constexpr</span> <span class="type">int</span> N = <span class="number">5e5</span>+<span class="number">5</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="function"><span class="type">void</span> <span class="title">read</span><span class="params">(T &amp;x)</span></span>&#123;x=<span class="number">0</span>; <span class="function">T <span class="title">f</span><span class="params">(<span class="number">0</span>)</span></span>; <span class="type">char</span> ch=<span class="built_in">getchar</span>(); <span class="keyword">while</span>(ch&lt;<span class="string">&#x27;0&#x27;</span>||ch&gt;<span class="string">&#x27;9&#x27;</span>)&#123;f|=ch==<span class="string">&#x27;-&#x27;</span>;ch=<span class="built_in">getchar</span>();&#125; <span class="keyword">while</span>(ch&gt;=<span class="string">&#x27;0&#x27;</span>&amp;&amp;ch&lt;=<span class="string">&#x27;9&#x27;</span>)&#123;x=(x&lt;&lt;<span class="number">1</span>)+(x&lt;&lt;<span class="number">3</span>)+(ch^<span class="number">48</span>); ch=<span class="built_in">getchar</span>();&#125; x=f?-x:x;&#125;</span><br><span class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T,<span class="keyword">typename</span> ...Arg&gt;<span class="function"><span class="type">void</span> <span class="title">read</span><span class="params">(T&amp; x,Arg&amp; ...arg)</span></span>&#123;<span class="built_in">read</span>(x);<span class="built_in">read</span>(arg...);&#125;</span><br><span class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="function"><span class="keyword">inline</span> <span class="type">void</span> <span class="title">write</span><span class="params">(T x)</span></span>&#123;<span class="type">static</span> <span class="type">char</span> buf[<span class="number">64</span>]; <span class="function"><span class="type">static</span> <span class="type">int</span> <span class="title">tot</span><span class="params">(<span class="number">0</span>)</span></span>; <span class="keyword">if</span>(x&lt;<span class="number">0</span>) <span class="built_in">putchar</span>(<span class="string">&#x27;-&#x27;</span>),x=-x; <span class="keyword">do</span> buf[++tot]=(x%<span class="number">10</span>)+<span class="number">48</span>,x/=<span class="number">10</span>; <span class="keyword">while</span>(x); <span class="function"><span class="keyword">do</span> <span class="title">putchar</span><span class="params">(buf[tot--])</span></span>; <span class="keyword">while</span>(tot);&#125;</span><br><span class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="function"><span class="type">void</span> <span class="title">write</span><span class="params">(T x,<span class="type">char</span> c)</span></span>&#123;<span class="type">static</span> <span class="type">char</span> buf[<span class="number">64</span>]; <span class="function"><span class="type">static</span> <span class="type">int</span> <span class="title">tot</span><span class="params">(<span class="number">0</span>)</span></span>; <span class="keyword">if</span>(x&lt;<span class="number">0</span>) <span class="built_in">putchar</span>(<span class="string">&#x27;-&#x27;</span>),x=-x; <span class="keyword">do</span> buf[++tot]=(x%<span class="number">10</span>)+<span class="number">48</span>,x/=<span class="number">10</span>; <span class="keyword">while</span>(x); <span class="function"><span class="keyword">do</span> <span class="title">putchar</span><span class="params">(buf[tot--])</span></span>; <span class="keyword">while</span>(tot); <span class="built_in">putchar</span>(c);&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Splay</span>&#123;</span><br><span class="line"><span class="meta">#<span class="keyword">define</span> val(x) t[x].val</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ls(x) t[x].ch[0]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> rs(x) t[x].ch[1]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> son(x,nxt) t[x].ch[nxt]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> fa(x) t[x].fa</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> cnt(x) t[x].cnt</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> siz(x) t[x].siz</span></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">	<span class="keyword">struct</span> <span class="title class_">node</span>&#123;</span><br><span class="line">		<span class="type">int</span> val,fa,ch[<span class="number">2</span>],siz,cnt;</span><br><span class="line">	&#125;t[N];</span><br><span class="line">	<span class="type">int</span> root,tot;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">	<span class="function"><span class="type">bool</span> <span class="title">which</span><span class="params">(<span class="type">int</span> x)</span></span>&#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="built_in">rs</span>(<span class="built_in">fa</span>(x))==x;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">pushup</span><span class="params">(<span class="type">int</span> x)</span></span>&#123;</span><br><span class="line">		<span class="built_in">siz</span>(x)=<span class="built_in">siz</span>(<span class="built_in">ls</span>(x))+<span class="built_in">siz</span>(<span class="built_in">rs</span>(x))+<span class="built_in">cnt</span>(x);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">connect</span><span class="params">(<span class="type">int</span> x,<span class="type">int</span> y,<span class="type">int</span> nxt)</span></span>&#123;</span><br><span class="line">		<span class="built_in">son</span>(y,nxt)=x;</span><br><span class="line">		<span class="built_in">fa</span>(x)=y;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">rotate</span><span class="params">(<span class="type">int</span> x)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> y=<span class="built_in">fa</span>(x),z=<span class="built_in">fa</span>(y);</span><br><span class="line">		<span class="type">int</span> fx=<span class="built_in">which</span>(x),fy=<span class="built_in">which</span>(y);</span><br><span class="line">		</span><br><span class="line">		<span class="built_in">connect</span>(<span class="built_in">son</span>(x,fx^<span class="number">1</span>),y,fx);</span><br><span class="line">		<span class="built_in">connect</span>(y,x,fx^<span class="number">1</span>);</span><br><span class="line">		<span class="built_in">connect</span>(x,z,fy);</span><br><span class="line">		</span><br><span class="line">		<span class="built_in">pushup</span>(y); <span class="built_in">pushup</span>(x);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">splay</span><span class="params">(<span class="type">int</span> x,<span class="type">int</span> y)</span></span>&#123;</span><br><span class="line">		y=<span class="built_in">fa</span>(y);</span><br><span class="line">		<span class="keyword">while</span>(<span class="built_in">fa</span>(x)!=y)&#123;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">fa</span>(<span class="built_in">fa</span>(x))==y)</span><br><span class="line">				<span class="built_in">rotate</span>(x);</span><br><span class="line">			<span class="keyword">else</span> <span class="keyword">if</span>(<span class="built_in">which</span>(x)==<span class="built_in">which</span>(<span class="built_in">fa</span>(x)))</span><br><span class="line">				<span class="built_in">rotate</span>(<span class="built_in">fa</span>(x)), <span class="built_in">rotate</span>(x);</span><br><span class="line">			<span class="keyword">else</span></span><br><span class="line">				<span class="built_in">rotate</span>(x), <span class="built_in">rotate</span>(x);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(y==<span class="number">0</span>)&#123;</span><br><span class="line">			root=x;</span><br><span class="line">			<span class="built_in">connect</span>(x,<span class="number">0</span>,<span class="number">1</span>);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">newPoint</span><span class="params">(<span class="type">int</span> val,<span class="type">int</span> fa,<span class="type">int</span> nxt)</span></span>&#123;</span><br><span class="line">		tot++;</span><br><span class="line">		<span class="built_in">fa</span>(tot)=fa; <span class="built_in">cnt</span>(tot)=<span class="built_in">siz</span>(tot)=<span class="number">1</span>; <span class="built_in">val</span>(tot)=val;</span><br><span class="line">		<span class="built_in">son</span>(fa,nxt)=tot;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">insert</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">		<span class="keyword">if</span>(root==<span class="number">0</span>)&#123;</span><br><span class="line">			<span class="built_in">newPoint</span>(val,<span class="number">0</span>,<span class="number">1</span>);</span><br><span class="line">			root=tot;</span><br><span class="line">			<span class="keyword">return</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="type">int</span> now=root;</span><br><span class="line">		<span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">			<span class="built_in">siz</span>(now)++;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">val</span>(now)==val)&#123;</span><br><span class="line">				<span class="built_in">cnt</span>(now)++;</span><br><span class="line">				<span class="built_in">splay</span>(now,root);</span><br><span class="line">				<span class="keyword">return</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="type">int</span> nxt=<span class="built_in">val</span>(now)&lt;val, son=<span class="built_in">son</span>(now,nxt);</span><br><span class="line">			<span class="keyword">if</span>(!son)&#123;</span><br><span class="line">				<span class="built_in">newPoint</span>(val,now,nxt);</span><br><span class="line">				<span class="built_in">splay</span>(tot,root);</span><br><span class="line">				<span class="keyword">return</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			now=son;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">find</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> now=root;</span><br><span class="line">		<span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">			<span class="keyword">if</span>(!now)</span><br><span class="line">				<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">val</span>(now)==val)&#123;</span><br><span class="line">				<span class="built_in">splay</span>(now,root);</span><br><span class="line">				<span class="keyword">return</span> now;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="type">int</span> nxt=<span class="built_in">val</span>(now)&lt;val, son=<span class="built_in">son</span>(now,nxt);</span><br><span class="line">			now=son;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">delet</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> now=<span class="built_in">find</span>(val);</span><br><span class="line">		<span class="keyword">if</span>(!now) <span class="keyword">return</span>;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">cnt</span>(now)&gt;<span class="number">1</span>)&#123;</span><br><span class="line">			<span class="built_in">cnt</span>(now)--; <span class="built_in">siz</span>(now)--;</span><br><span class="line">			<span class="keyword">return</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(!<span class="built_in">ls</span>(now) &amp;&amp; !<span class="built_in">rs</span>(now))&#123;</span><br><span class="line">			root=<span class="number">0</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span> <span class="keyword">if</span>(!<span class="built_in">ls</span>(now))&#123;</span><br><span class="line">			root=<span class="built_in">rs</span>(root);</span><br><span class="line">			<span class="built_in">fa</span>(root)=<span class="number">0</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span> <span class="keyword">if</span>(!<span class="built_in">rs</span>(now))&#123;</span><br><span class="line">			root=<span class="built_in">ls</span>(root);</span><br><span class="line">			<span class="built_in">fa</span>(root)=<span class="number">0</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			<span class="type">int</span> pos=<span class="built_in">ls</span>(now);</span><br><span class="line">			<span class="keyword">while</span>(<span class="built_in">rs</span>(pos)) pos=<span class="built_in">rs</span>(pos);</span><br><span class="line">			</span><br><span class="line">			<span class="built_in">splay</span>(pos,root);</span><br><span class="line">			<span class="built_in">connect</span>(<span class="built_in">rs</span>(now),pos,<span class="number">1</span>);</span><br><span class="line">			<span class="built_in">pushup</span>(pos);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">rnk</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> now=root,s=<span class="number">0</span>;</span><br><span class="line">		<span class="keyword">while</span>(now)&#123;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">val</span>(now)==val)&#123;</span><br><span class="line">				<span class="built_in">splay</span>(now,root);</span><br><span class="line">				<span class="keyword">return</span> <span class="built_in">siz</span>(<span class="built_in">ls</span>(now))+<span class="number">1</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">val</span>(now)&lt;val)&#123;</span><br><span class="line">				s+=<span class="built_in">siz</span>(<span class="built_in">ls</span>(now))+<span class="built_in">cnt</span>(now);</span><br><span class="line">				now=<span class="built_in">rs</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">else</span>&#123;</span><br><span class="line">				now=<span class="built_in">ls</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">return</span> s+<span class="number">1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">find_k</span><span class="params">(<span class="type">int</span> k)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> now=root;</span><br><span class="line">		<span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">			<span class="type">int</span> used=<span class="built_in">siz</span>(now)-<span class="built_in">siz</span>(<span class="built_in">rs</span>(now));</span><br><span class="line">			<span class="keyword">if</span>(k&gt;<span class="built_in">siz</span>(<span class="built_in">ls</span>(now)) &amp;&amp; k&lt;=used)&#123;</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">if</span>(k&gt;=used)&#123;</span><br><span class="line">				k-=used;</span><br><span class="line">				now=<span class="built_in">rs</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">else</span>&#123;</span><br><span class="line">				now=<span class="built_in">ls</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="built_in">splay</span>(now,root);</span><br><span class="line">		<span class="keyword">return</span> <span class="built_in">val</span>(now);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">lower</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> ans=<span class="number">-2147483647</span>;</span><br><span class="line">		<span class="type">int</span> now=root;</span><br><span class="line">		<span class="keyword">while</span>(now)&#123;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">val</span>(now)&lt;val &amp;&amp; <span class="built_in">val</span>(now)&gt;ans)&#123;</span><br><span class="line">				ans=<span class="built_in">val</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">if</span>(val&gt;<span class="built_in">val</span>(now))&#123;</span><br><span class="line">				now=<span class="built_in">rs</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">else</span>&#123;</span><br><span class="line">				now=<span class="built_in">ls</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">return</span> ans;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">upper</span><span class="params">(<span class="type">int</span> val)</span></span>&#123;</span><br><span class="line">		<span class="type">int</span> ans=<span class="number">2147483647</span>;</span><br><span class="line">		<span class="type">int</span> now=root;</span><br><span class="line">		<span class="keyword">while</span>(now)&#123;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">val</span>(now)&gt;val &amp;&amp; <span class="built_in">val</span>(now)&lt;ans)&#123;</span><br><span class="line">				ans=<span class="built_in">val</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">if</span>(val&lt;<span class="built_in">val</span>(now))&#123;</span><br><span class="line">				now=<span class="built_in">ls</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">else</span>&#123;</span><br><span class="line">				now=<span class="built_in">rs</span>(now);</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">return</span> ans;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;tr;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> n,opt,val;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">	<span class="built_in">read</span>(n);</span><br><span class="line">	<span class="keyword">while</span>(n--)&#123;</span><br><span class="line">		<span class="built_in">read</span>(opt,val);</span><br><span class="line">		<span class="type">int</span> ans;</span><br><span class="line">		<span class="keyword">switch</span>(opt)&#123;</span><br><span class="line">			<span class="keyword">case</span> <span class="number">1</span>:&#123;</span><br><span class="line">				tr.<span class="built_in">insert</span>(val);</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">case</span> <span class="number">2</span>:&#123;</span><br><span class="line">				tr.<span class="built_in">delet</span>(val);</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">case</span> <span class="number">3</span>:&#123;</span><br><span class="line">				ans=tr.<span class="built_in">rnk</span>(val);</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">case</span> <span class="number">4</span>:&#123;</span><br><span class="line">				ans=tr.<span class="built_in">find_k</span>(val);</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">case</span> <span class="number">5</span>:&#123;</span><br><span class="line">				ans=tr.<span class="built_in">lower</span>(val);</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">case</span> <span class="number">6</span>:&#123;</span><br><span class="line">				ans=tr.<span class="built_in">upper</span>(val);</span><br><span class="line">				<span class="keyword">break</span>;</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(opt&gt;<span class="number">2</span>) <span class="built_in">write</span>(ans,<span class="string">&#x27;\n&#x27;</span>);</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+  
+    <div class="geek-article-tags">
+      
+        <a href="/tags/tree/"><i class="fa fa-tag"></i> tree</a>
+      
+        <a href="/tags/Splay/"><i class="fa fa-tag"></i> Splay</a>
+      
+    </div>
+  
+
+  <div class="geek-license">
+    <p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议。转载请注明出处。</p>
+  </div>
+
+  <nav class="geek-prevnext">
+    
+      <a class="geek-prevnext-item" href="/2024/03/02/odt-data-structure/">
+        <span>上一篇</span><strong>【学习笔记】珂朵莉树</strong>
+      </a>
+    
+    
+      <a class="geek-prevnext-item next" href="/2024/03/02/sort-algorithm-time-complexity/">
+        <span>下一篇</span><strong>【排序】各类排序算法的时间性能比较</strong>
+      </a>
+    
+  </nav>
+</article>
+
+
+<section class="geek-comments">
+  <div class="geek-comments-head"><i class="fa fa-comment-dots"></i> 评论</div>
+  <div class="geek-comments-body" id="giscus-container"></div>
+</section>
+
+    </div>
+
+    <footer class="geek-footer">
+      <span>© 2026 TheSky233</span>
+      <span>站点总字数 35.4k · 阅读时长 ≈ 152 分钟</span>
+      <span>由 Hexo 驱动 · geek 主题</span>
+    </footer>
+  </div>
+
+  <aside class="geek-right">
+    
+      <div class="geek-widget">
+        <div class="geek-widget-title">文章目录</div>
+        <div class="geek-toc"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E3%80%90%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E3%80%91Splay"><span class="toc-text">【学习笔记】Splay</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x01-%E5%89%8D%E8%A8%80"><span class="toc-text">$\texttt{0x01}$ 前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x02-%E5%A6%82%E4%BD%95%E6%9E%84%E9%80%A0%E4%B8%80%E6%A3%B5-Splay"><span class="toc-text">$\texttt{0x02}$ 如何构造一棵 Splay</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x03-which-pushup-connect"><span class="toc-text">$\texttt{0x03}$ which &#x2F; pushup &#x2F; connect</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x04-rotate"><span class="toc-text">$\texttt{0x04}$ rotate</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x05-splay"><span class="toc-text">$\texttt{0x05}$ splay</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x06-insert"><span class="toc-text">$\texttt{0x06}$ insert</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x07-find"><span class="toc-text">$\texttt{0x07}$ find</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x08-delete"><span class="toc-text">$\texttt{0x08}$ delete</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x09-rnk-amp-find-k"><span class="toc-text">$\texttt{0x09}$ rnk &amp; find_k</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x0A-lower-amp-upper"><span class="toc-text">$\texttt{0x0A}$ lower &amp; upper</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#texttt-0x0B-%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="toc-text">$\texttt{0x0B}$ 完整代码</span></a></li></ol></li></ol></div>
+      </div>
+    
+
+    <div class="geek-widget geek-datecard">
+      
+      <img class="geek-datecard-art" id="geek-season-img" src="/images/seasons/winter.png" alt="">
+      <div class="geek-datecard-title" id="geek-season-title"></div>
+      <div class="geek-datecard-text" id="geek-today"></div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-cal" id="geek-cal"></div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-widget-title">常用链接</div>
+      <div class="geek-quicklinks">
+        <a href="/archives/">全部文章</a>
+        <a href="/tags/">我的标签</a>
+        <a href="/categories/">我的分类</a>
+        <a href="/2024/03/05/self-introduction/">关于我</a>
+      </div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-widget-title">标签</div>
+      <div class="geek-tagcloud">
+        
+          <a href="/tags/AFO/">AFO<sup>1</sup></a>
+        
+          <a href="/tags/Data-Structure/">Data Structure<sup>2</sup></a>
+        
+          <a href="/tags/Graph/">Graph<sup>1</sup></a>
+        
+          <a href="/tags/Introduction/">Introduction<sup>1</sup></a>
+        
+          <a href="/tags/LCT/">LCT<sup>1</sup></a>
+        
+          <a href="/tags/Math/">Math<sup>1</sup></a>
+        
+          <a href="/tags/Sort/">Sort<sup>1</sup></a>
+        
+          <a href="/tags/Splay/">Splay<sup>1</sup></a>
+        
+          <a href="/tags/Tarjan/">Tarjan<sup>1</sup></a>
+        
+          <a href="/tags/Travel-Notes/">Travel Notes<sup>10</sup></a>
+        
+          <a href="/tags/daily/">daily<sup>2</sup></a>
+        
+          <a href="/tags/song/">song<sup>1</sup></a>
+        
+          <a href="/tags/tree/">tree<sup>2</sup></a>
+        
+      </div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-widget-title">最新文章</div>
+      <ul class="geek-latest">
+        
+          <li>
+            <a href="/2026/08/11/northwest-trip-esoteric-order/">西北游记 / Esoteric Order</a>
+            <span>2026-08-11 · 1,984 字</span>
+          </li>
+        
+          <li>
+            <a href="/2026/05/01/mo-2025-liminal-eclipse/">2025 MO 游记 / Liminal Eclipse</a>
+            <span>2026-05-01 · 744 字</span>
+          </li>
+        
+          <li>
+            <a href="/2025/05/28/mo-2024-chsbo-2025-journey-onwards/">2024 MO &amp; 2025 CHSBO 游记 / The Journey Onwards</a>
+            <span>2025-05-28 · 1,795 字</span>
+          </li>
+        
+          <li>
+            <a href="/2024/11/30/noip-2024-lucent-historia/">NOIP 2024 游记 / Lucent Historia.</a>
+            <span>2024-11-30 · 1,330 字</span>
+          </li>
+        
+          <li>
+            <a href="/2024/11/22/csp-s-2024-extend-archive/">CSP-S 2024 游记 / Extend Archive.</a>
+            <span>2024-11-22 · 2,347 字</span>
+          </li>
+        
+          <li>
+            <a href="/2024/03/05/song-recommendation/">歌曲推荐 / Song Recommendation</a>
+            <span>2024-03-05 · 316 字</span>
+          </li>
+        
+      </ul>
+    </div>
+  </aside>
+
+</div>
+
+<div class="geek-float">
+  <button id="geek-top" title="回到顶部"><i class="fa fa-rocket"></i></button>
+  <button id="geek-theme-toggle" title="切换暗色模式"><i class="fas fa-moon"></i></button>
+  <button id="geek-bottom" title="到底部"><i class="fa fa-chevron-down"></i></button>
+</div>
+
+<script>
+  window.GEEK_CONFIG = {
+    signature: ["And in that light, I find deliverance.","Tell me, what scares you.","To wish upon a satellite.","The time is now. The story unfolds."],
+    searchIndex: '/search.json',
+    seasonBase: '/images/seasons/',
+    origin: 'https://thesky233.github.io',
+    giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
+  };
+</script>
+<script src="/js/geek.js?v=1797133215381"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      tags: 'ams'
+    },
+    svg: { fontCache: 'local' },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+</body>
+</html>

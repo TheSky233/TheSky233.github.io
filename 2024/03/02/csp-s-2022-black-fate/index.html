@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSP-S 2022 游记 / Black Fate. | TheSky233&#39;s Blog</title>
+  <meta name="description" content="">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="description" content="CSP-S 2022 游记 &#x2F; Black Fate.前言$\texttt{rt}\Delta$，本人已经初三了，因 whk 原因，考完这次 CSP（or NOIP？） 后会 AFO 一段时间，再回来应该已经是中考考完了吧，会不会回来我也不知道（笑）。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CSP-S 2022 游记 &#x2F; Black Fate.">
+<meta property="og:url" content="https://thesky233.github.io/2024/03/02/csp-s-2022-black-fate/index.html">
+<meta property="og:site_name" content="TheSky233&#39;s Blog">
+<meta property="og:description" content="CSP-S 2022 游记 &#x2F; Black Fate.前言$\texttt{rt}\Delta$，本人已经初三了，因 whk 原因，考完这次 CSP（or NOIP？） 后会 AFO 一段时间，再回来应该已经是中考考完了吧，会不会回来我也不知道（笑）。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.luogu.com.cn/upload/image_hosting/0xjketfm.png">
+<meta property="og:image" content="https://s1.ax1x.com/2022/11/22/z3uL4S.jpg">
+<meta property="og:image" content="https://s1.ax1x.com/2022/11/22/z3uvcj.md.png">
+<meta property="article:published_time" content="2024-03-01T20:11:17.000Z">
+<meta property="article:modified_time" content="2026-12-12T13:52:01.993Z">
+<meta property="article:author" content="TheSky233">
+<meta property="article:tag" content="Travel Notes">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.luogu.com.cn/upload/image_hosting/0xjketfm.png">
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="/css/geek.css?v=1797133208223">
+  <script>
+    try {
+      if (localStorage.getItem('geek-theme') === 'dark') {
+        document.documentElement.setAttribute('theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+<meta name="generator" content="Hexo 7.1.1"></head>
+<body>
+<div class="geek-home">
+
+  <aside class="geek-left">
+    <a class="geek-logo" href="/">TheSky233</a>
+    <nav class="geek-nav">
+      
+        <a href="/" style="--icon-color: #0984e3">
+          <i class="fa fa-home"></i><span>首页</span>
+        </a>
+      
+        <a href="/archives/" style="--icon-color: #00d1b2">
+          <i class="fa fa-archive"></i><span>归档</span>
+        </a>
+      
+        <a href="/tags/" style="--icon-color: #ff6b81">
+          <i class="fa fa-tags"></i><span>标签</span>
+        </a>
+      
+        <a href="/categories/" style="--icon-color: #10ac84">
+          <i class="fa fa-th"></i><span>分类</span>
+        </a>
+      
+    </nav>
+    <div class="geek-left-links">
+      
+        <a href="https://github.com/TheSky233/" target="_blank" rel="noopener" title="GitHub">
+          <i class="fab fa-github"></i><span>GitHub</span>
+        </a>
+      
+        <a href="https://www.luogu.com.cn/user/501865" target="_blank" rel="noopener" title="洛谷">
+          <i class="fa fa-code"></i><span>洛谷</span>
+        </a>
+      
+        <a href="https://space.bilibili.com/3493113207196380" target="_blank" rel="noopener" title="Bilibili">
+          <i class="fa fa-tv"></i><span>Bilibili</span>
+        </a>
+      
+        <a href="mailto:1602458048@qq.com" target="_blank" rel="noopener" title="E-Mail">
+          <i class="fa fa-envelope"></i><span>E-Mail</span>
+        </a>
+      
+    </div>
+  </aside>
+
+  <div class="geek-main">
+    <div class="geek-topbar">
+      <div class="geek-search">
+        <i class="fa fa-search"></i>
+        <input id="geek-search-input" type="search" placeholder="search..." autocomplete="off">
+        <div id="geek-search-results" class="geek-search-results" hidden></div>
+      </div>
+      <div class="geek-topbar-icons">
+        <a href="mailto:1602458048@qq.com" title="E-Mail"><i class="fa fa-envelope"></i></a>
+        <a href="/archives/" title="归档"><i class="fa fa-chart-bar"></i></a>
+        <a href="https://github.com/TheSky233/" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+    <div class="geek-banner" style="--banner-url: url('/images/banner.jpg')">
+      <p class="geek-signature" id="geek-signature"><span id="geek-sig-text">And in that light, I find deliverance.</span><span class="geek-caret" aria-hidden="true"></span></p>
+      <img class="geek-avatar" src="/images/avatar.webp" alt="TheSky233">
+      <div class="geek-banner-meta">
+        <span class="geek-banner-name">TheSky233</span>
+        <span class="geek-banner-stats">
+          日志 20 · 分类 5 · 标签 13
+        </span>
+      </div>
+    </div>
+
+    <div class="geek-tabs">
+      <a href="/" class="">全部</a>
+      
+        <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a>
+      
+        <a href="/categories/%E6%B8%B8%E8%AE%B0/">游记</a>
+      
+        <a href="/categories/%E7%94%9F%E6%B4%BB/">生活</a>
+      
+        <a href="/categories/%E7%AE%97%E6%B3%95/">算法</a>
+      
+        <a href="/categories/%E9%80%80%E5%BD%B9/">退役</a>
+      
+    </div>
+
+    <div class="geek-content">
+      <article class="geek-article">
+  <h1 class="geek-article-title">CSP-S 2022 游记 / Black Fate.</h1>
+  <div class="geek-article-meta">
+    <span><i class="fa fa-calendar"></i> 2024-03-02</span>
+    
+      <span><i class="fa fa-folder"></i>
+        
+          <a href="/categories/%E6%B8%B8%E8%AE%B0/">游记</a>
+        
+      </span>
+    
+    <span><i class="fa fa-file-word"></i> 2,813 字</span>
+    <span><i class="fa fa-clock"></i> ≈ 13 分钟</span>
+  </div>
+
+  <div class="geek-markdown"><h1 id="CSP-S-2022-游记-Black-Fate"><a href="#CSP-S-2022-游记-Black-Fate" class="headerlink" title="CSP-S 2022 游记 / Black Fate."></a>CSP-S 2022 游记 / Black Fate.</h1><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>$\texttt{rt}\Delta$，本人已经初三了，因 whk 原因，考完这次 CSP（or NOIP？） 后会 AFO 一段时间，再回来应该已经是中考考完了吧，会不会回来我也不知道（笑）。</p>
+<span id="more"></span>
+<p>话说回来，初赛没过就真的止步于此了。</p>
+<h1 id="登场人物介绍"><a href="#登场人物介绍" class="headerlink" title="登场人物介绍"></a>登场人物介绍</h1><ul>
+<li>xzl，指 <a href="/user/375590">XZL_Jerry</a>，同校大佬</li>
+<li>rym，指 <a href="/user/480495">rym20080301</a>，同校大佬</li>
+<li>lx，指 <a href="/user/484955">LXGOD</a>，同校大佬，<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/LXGOD/post-2022-you-ji">他的游记链接</a></li>
+</ul>
+<h1 id="省流"><a href="#省流" class="headerlink" title="省流"></a>省流</h1><ul>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/9/18"><strong>CSP-S 2022 S1</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/9/25"><strong>模拟赛</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/10/3"><strong>【LGR-122】洛谷 10 月 CSP-S 模拟赛</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/10/4"><strong>JRKSJ 的比赛 Round 6 Div.2</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/10/5"><strong>「DTOI」Round 2 - The Star</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/10/15"><strong>【LGR-123】洛谷 10 月月赛 I &amp; CoE 挑战编程 V Div.2</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/10/23"><strong>【LGR-124】洛谷 10 月 CSP-J 模拟赛 &amp; JROI R8</strong></a></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/csp-s-2022-travel-notes#:~:text=2022/10/28"><strong>CSP-S 2022 S2</strong></a></li>
+</ul>
+<h1 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h1><h2 id="Day-0-（-CSP-S-2022-S1，-textit-2022-9-17-）"><a href="#Day-0-（-CSP-S-2022-S1，-textit-2022-9-17-）" class="headerlink" title="Day 0 （ CSP-S 2022 S1，$\textit{2022/9/17}$ ）"></a>Day 0 （ CSP-S 2022 S1，$\textit{2022/9/17}$ ）</h2><p>祝所有人 <code>RP+=INF</code>！</p>
+<p>说句闲话：</p>
+<ul>
+<li><p>CSP-S 2019 洛谷自测考了 $76 \text{ pts.}$</p>
+</li>
+<li><p>CSP-S 2020 洛谷自测考了 $71 \text{ pts.}$</p>
+</li>
+<li><p>CSP-S 2021 洛谷自测考了 $57 \text{ pts.}$</p>
+</li>
+<li><p>SCP 2021 洛谷自测考了 $74 \text{ pts.}$</p>
+</li>
+<li><p>SCP-S 2022 组考了 $22+25+15=62 \text{ pts.}$</p>
+</li>
+</ul>
+<blockquote>
+<p>图灵保佑我过初赛，Robert Tarjan 保佑我过初赛，冯·诺依曼保佑我过初赛，克劳德·香农保佑我过初赛，赫伯特•亚历山大•西蒙保佑我过初赛，姚期智保佑我过初赛，Bjarne Stroustrup 保佑我过初赛,傅里叶保佑我过初赛，爱因斯坦保佑我过初赛，钱学森保佑我过初赛，杜子德保佑我过初赛！</p>
+</blockquote>
+<h2 id="Day-1-（-CSP-S-2022-S1，-textit-2022-9-18-）"><a href="#Day-1-（-CSP-S-2022-S1，-textit-2022-9-18-）" class="headerlink" title="Day 1 （ CSP-S 2022 S1，$\textit{2022/9/18}$ ）"></a>Day 1 （ CSP-S 2022 S1，$\textit{2022/9/18}$ ）</h2><p>下午考 tg 组，先摸半天的鱼。</p>
+<ul>
+<li>$\textit{12:00}$，出发去考点。</li>
+</ul>
+<p>闲话：听说上午 J 组很难，寄了。</p>
+<ul>
+<li>upd on $\textit{2022/9/19}$：J 组好像不难</li>
+</ul>
+<blockquote>
+<p>牛顿迭代进入 J 组预警 指针乱飘，numeric_limits，神奇的位运算读程序题，大量纯背诵内容（点名排序的稳定性），哈.不会出 CSP-J1 可以不出的</p>
+<p>——<a href="/user/8457">chen_zhe</a> 锐评</p>
+</blockquote>
+<p>S 组考完后的感想：</p>
+<p>程序补全 T2 是送分是吧，阅读程序 T3 模负数是吧，<code>for(int j=0;j&lt;i;j*=2)</code> 是吧，三叉树编码是吧 </p>
+<p>还好初赛之前写了<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/paste/nzx555us">排序全家桶</a>，知道基数排序，计数排序和桶排序是不一样的！！！1</p>
+<p><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/paste/x7z4rypt">名人锐评</a></p>
+<p>寄了捏 $:($</p>
+<hr>
+<p>测过 <a href="/user/366807">lgvc</a> 的 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/U246209">S 组自测</a> 之后的感想：</p>
+<p>$\texttt{I love CCF}$！自测 $\text{76 pts}$，CCF NB！</p>
+<h2 id="Day-39-（CSP-S-2022-S2，-textit-2022-9-19-）"><a href="#Day-39-（CSP-S-2022-S2，-textit-2022-9-19-）" class="headerlink" title="Day -39 （CSP-S 2022 S2，$\textit{2022/9/19}$ ）"></a>Day -39 （CSP-S 2022 S2，$\textit{2022/9/19}$ ）</h2><p>xzl 自测 $79\text{ pts}$，lx 自测 $65.5\text{ pts}$，感觉能过线的样子。</p>
+<p>在学校被一个比我小两岁还比我强的人在 whk 全方面被单调队列了捏。破防了</p>
+<h2 id="Day-38-sim-Day-36-（-textit-2022-9-20-sim-textit-2022-9-22-）"><a href="#Day-38-sim-Day-36-（-textit-2022-9-20-sim-textit-2022-9-22-）" class="headerlink" title="Day -38 $\sim$ Day -36 （ $\textit{2022/9/20} \sim \textit{2022/9/22}$ ）"></a>Day -38 $\sim$ Day -36 （ $\textit{2022/9/20} \sim \textit{2022/9/22}$ ）</h2><p>搞了一周的 whk。</p>
+<p>双周练。语文寄 数学寄 英语寄 物理寄。一周没碰到 OI 水平下滑 $\inf$。</p>
+<ul>
+<li><p>upd：听说 NJ S 分数线 $65.5 \text{ pts}$？那我应该过了 $:)$</p>
+</li>
+<li><p>upd：听说 SZ S 分数线 $75 \text{ pts}$？那我应该寄了 $:($</p>
+</li>
+</ul>
+<p>估测像 YC 这样的弱市分数线会在 $[57,70]$ 之间。</p>
+<h2 id="Day-35-（-textit-2022-9-23-）"><a href="#Day-35-（-textit-2022-9-23-）" class="headerlink" title="Day -35 （ $\textit{2022/9/23}$ ）"></a>Day -35 （ $\textit{2022/9/23}$ ）</h2><p>$\text{Phigros}$ 更新了，但没时间打 <em>c.s.q.n.</em> 和 <em>Brave Notes</em>，先摆一会，等周末去摸一把试试。</p>
+<p>打 <em>船 AT</em> $\text{rks}+0.01$。</p>
+<p>打 <em>RESSiSTANCE</em> $\text{rks}+0.01$。 </p>
+<p>FC <em>You are the Miserable AT</em> $\text{rks}+0.01$。 </p>
+<p>$\text{rks}\ 15.25$。</p>
+<h2 id="Day-34-（-textit-2022-9-24-）"><a href="#Day-34-（-textit-2022-9-24-）" class="headerlink" title="Day -34 （ $\textit{2022/9/24}$ ）"></a>Day -34 （ $\textit{2022/9/24}$ ）</h2><p>更新了 $\text{Phigros}$，打了一把 <em>c.s.q.n.</em> ，初见 $\texttt{896767 A}$。</p>
+<hr>
+<p>从教练口中得知 S 考了 $76.5 \text{ pts.}$ 应该能过线吧。</p>
+<p>在 $\textit{13:01}$ 的时候发现有一场月赛 <strong>【LGR-121】洛谷 9 月月赛 II &amp; NR I Div.2</strong>，花了十分钟把 A 切了然后去上学力</p>
+<ul>
+<li>upd：做法是假的，数据弱了。</li>
+</ul>
+<h2 id="Day-33-（-textit-2022-9-25-）"><a href="#Day-33-（-textit-2022-9-25-）" class="headerlink" title="Day -33 （ $\textit{2022/9/25}$ ）"></a>Day -33 （ $\textit{2022/9/25}$ ）</h2><p>市选了。</p>
+<p>$\textit{8:00}$ 开题，发现 T1 T2 都是萌萌题，<code>sort</code>+模拟就行了，码量不超过 $\texttt{300B}$。</p>
+<p>T3 是一个 bfs 走迷宫+十字形统计的题（$m$ 与 $n$ 同阶），写了个 $\Theta(n^3)$ 暴力，一次测样例就过了，然后发现 $n,m \le 2000$，开始优化。</p>
+<p>大概在 $\textit{10:00}$ 的时候把优化做法写完了。二维前缀和上二分，把复杂度降到了 $\Theta\left(n^2 \log_2 n\right)$。发现极限数据大概是 $4e8$，感觉要寄。</p>
+<p>T4 完全不会，写了个 $O(nk^n)$ 的暴力跑了（注：$n \le 10^5,k \le 10^4$）。</p>
+<p>回头看 T2，发现要开 <code>long long</code>，然后开了。</p>
+<p>最后的半个小时全在拍 T3 的暴力做法和二维前缀和做法，发现后者在绝大多数情况比前者劣，在极限情况比前者优很多，卡了一波常。</p>
+<p>预计得分：$100+100+80+10=290 \text{ pts.}$</p>
+<p>考完后问了一下 rym,xzl,lx 等人，发现他们 T3 都写的暴力，然后我想了想，随机数据下暴力真的比优化快，暴力 $\Theta (nm)$ 的部分跑不满，优化 $\Theta(\log_2 n)$ 的部分必跑满，而且常数还大。</p>
+<ul>
+<li>upd：感谢 @<a href="/user/396064">GaryGe</a> 提供的 $\Theta(nm)$ 做法，orz。</li>
+</ul>
+<p>感觉要寄。</p>
+<h2 id="Day-32-（-textit-2022-9-26-）"><a href="#Day-32-（-textit-2022-9-26-）" class="headerlink" title="Day -32 （ $\textit{2022/9/26}$ ）"></a>Day -32 （ $\textit{2022/9/26}$ ）</h2><p>还有一天 CCF 就要公布官方成绩了！</p>
+<p>可惜还要上学（悲</p>
+<p>rym 打算明天早上九点拿老师手机查分数，很慌，但应该能过线。</p>
+<h2 id="Day-31-（-textit-2022-9-27-）"><a href="#Day-31-（-textit-2022-9-27-）" class="headerlink" title="Day -31 （ $\textit{2022/9/27}$ ）"></a>Day -31 （ $\textit{2022/9/27}$ ）</h2><p>早上九点没查到 S1 分数，然后发现 JS 下午才发分数 /oh</p>
+<p>S 过力 /hsh</p>
+<p><img src="https://cdn.luogu.com.cn/upload/image_hosting/0xjketfm.png" alt=""></p>
+<h2 id="Day-30-（-textit-2022-9-28-）"><a href="#Day-30-（-textit-2022-9-28-）" class="headerlink" title="Day -30 （ $\textit{2022/9/28}$ ）"></a>Day -30 （ $\textit{2022/9/28}$ ）</h2><p>化学周练 $69 \text{ pts.}$（满分 $70$），原因是高锰酸钾制取氧气实验寄了一题，/oh。</p>
+<p>物理小题寄了一堆，原因是自己脑抽了，/hsh。</p>
+<p><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/U248391">市选 T3，欢迎爆切/bx</a></p>
+<h2 id="Day-29-（-textit-2022-9-29-）"><a href="#Day-29-（-textit-2022-9-29-）" class="headerlink" title="Day -29 （ $\textit{2022/9/29}$ ）"></a>Day -29 （ $\textit{2022/9/29}$ ）</h2><p>啥事都没干。</p>
+<h2 id="Day-28-（-textit-2022-9-30-）"><a href="#Day-28-（-textit-2022-9-30-）" class="headerlink" title="Day -28 （ $\textit{2022/9/30}$ ）"></a>Day -28 （ $\textit{2022/9/30}$ ）</h2><p>发了 $20$ 多张卷子，写不完了啊啊啊啊 /kel</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/record/88024008">dp 复建</a></li>
+</ul>
+<p>打 <em>Cthugha IN</em> $\text{rks}+0.01$。 </p>
+<h2 id="Day-27-（-textit-2022-10-1-）"><a href="#Day-27-（-textit-2022-10-1-）" class="headerlink" title="Day -27 （ $\textit{2022/10/1}$ ）"></a>Day -27 （ $\textit{2022/10/1}$ ）</h2><ul>
+<li><p><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/record/88037539">树状数组复建</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/record/88044520">Kruskal 复建</a></p>
+</li>
+<li><p>学了 ODT，做了</p>
+<ul>
+<li><p>模板题 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF896C">CF896C Willem, Chtholly and Seniorious</a>。</p>
+<ul>
+<li><p>另一道模板 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/SP19568">SP19568 PRMQUER - Prime queries</a>。</p>
+</li>
+<li><p>比上一道还简单的模板 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/SP13015">SP13015 CNTPRIME - Counting Primes</a>。</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>rym S1 没过，sad。</p>
+</li>
+</ul>
+<h2 id="Day-26-（-textit-2022-10-2-）"><a href="#Day-26-（-textit-2022-10-2-）" class="headerlink" title="Day -26 （ $\textit{2022/10/2}$ ）"></a>Day -26 （ $\textit{2022/10/2}$ ）</h2><p>写完了<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/old-driver-tree-study-notes">ODT 学习笔记</a>。</p>
+<h2 id="Day-25-（-textit-2022-10-3-）"><a href="#Day-25-（-textit-2022-10-3-）" class="headerlink" title="Day -25 （ $\textit{2022/10/3}$ ）"></a>Day -25 （ $\textit{2022/10/3}$ ）</h2><p>在 $\tt CP$ 的要求下，vp 了 2021 CSP-S。</p>
+<p>AC T1 之后就不会了。</p>
+<hr>
+<p>下午参加了 <strong>【LGR-122】洛谷 10 月 CSP-S 模拟赛</strong>。</p>
+<p>开题。发现 T1 好像要用线段树维护，然后写了线段树。</p>
+<p>过了 $30\ \text {min}$ 发现写的东西很冗长，删了重构了。</p>
+<p>花了 $1\ \text h$ 过了 T1 大样例，用了 <code>__int128</code> ,可能会挂。</p>
+<p>T2 不会，T3 不会，T4 不会。</p>
+<p>估分：$100+0+0+0=100$。</p>
+<p>实际：$35+20+0+0=55$。</p>
+<p>T1 挂惨了，没判区间长度 $\ge 30$ 然后爆 <code>__int128</code> 了。</p>
+<p>怄火。</p>
+<h2 id="Day-24-（-textit-2022-10-4-）"><a href="#Day-24-（-textit-2022-10-4-）" class="headerlink" title="Day -24 （ $\textit{2022/10/4}$ ）"></a>Day -24 （ $\textit{2022/10/4}$ ）</h2><p>在 $\tt CP$ 的要求下，vp 了 2020 CSP-S。</p>
+<p>AC T2 之后就不会了。</p>
+<hr>
+<p>下午参加了 <strong>JRKSJ 的比赛 Round 6 Div.2</strong>。</p>
+<p>A 秒了。B 交互题，什么混乱邪恶。C 看了下，感觉可做，懒得写。D 不会。Ex 看了下，暴力拿了 $20$。</p>
+<p>$100+20+0+0+0=120$。</p>
+<h2 id="Day-23-（-textit-2022-10-5-）"><a href="#Day-23-（-textit-2022-10-5-）" class="headerlink" title="Day -23 （ $\textit{2022/10/5}$ ）"></a>Day -23 （ $\textit{2022/10/5}$ ）</h2><p>上午打了 <strong>「DTOI」Round 2 - The Star</strong></p>
+<p>花了半小时切了 A，送分送到位好评。</p>
+<p>然后开 B。发现 B 似乎有什么神秘的性质，推了半小时什么都没推出来，交了发暴力拿了 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/record/88637460">$2 \text{ pts}$</a>。然后暴力打了 $1 \sim 100$ 的表，发现 $f(x)$ 在某段区间里都是相同的，然后 $f(x)$ 单调不减。然后就二分搜索 $f(x-1)&lt;f(x)$ 的 $x$，dfs 回溯时统计就行了。拿了 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/record/88652619">$30 \text{ pts}$</a>。</p>
+<p>想了很久，觉得记忆化可能会有用，写了记忆化，艹过了 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/record/88653240">$70 \text{ pts.}$</a></p>
+<p>代码：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">inline</span> ll <span class="title">f</span><span class="params">(ll x)</span></span>&#123;</span><br><span class="line">	<span class="keyword">return</span> <span class="built_in">floorl</span>(<span class="built_in">sqrtl</span>(<span class="built_in">sqrtl</span>(x))+<span class="number">0.5</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function">ll <span class="title">binary_search</span><span class="params">(ll n)</span></span>&#123;</span><br><span class="line">	<span class="keyword">if</span>(mp[n]) <span class="keyword">return</span> mp[n];</span><br><span class="line">	ll l=<span class="number">0</span>,r=<span class="number">1e18</span>,ans=<span class="number">0</span>;</span><br><span class="line">	<span class="keyword">while</span>(l&lt;=r)&#123;</span><br><span class="line">		ll mid=(l+r)&gt;&gt;<span class="number">1</span>;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">f</span>(mid)&gt;=<span class="built_in">f</span>(n)) r=mid<span class="number">-1</span>,ans=mid;</span><br><span class="line">		<span class="keyword">else</span> l=mid+<span class="number">1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	mp[n]=ans;</span><br><span class="line">	<span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function">ll <span class="title">dfs</span><span class="params">(ll n)</span></span>&#123;</span><br><span class="line">	<span class="keyword">if</span>(n&lt;=<span class="number">1</span>) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">	<span class="keyword">if</span>(mp_ans[n]) <span class="keyword">return</span> mp_ans[n];</span><br><span class="line">	ll f_x=<span class="built_in">binary_search</span>(n);</span><br><span class="line">	ll x=<span class="built_in">dfs</span>(f_x<span class="number">-1</span>);</span><br><span class="line">	ll a=f_x,b=<span class="built_in">binary_search</span>(f_x<span class="number">-1</span>);</span><br><span class="line"><span class="comment">//	cout&lt;&lt;x&lt;&lt;&#x27; &#x27;&lt;&lt;f_x&lt;&lt;&#x27; &#x27;&lt;&lt;binary_search(f_x-1)&lt;&lt;endl;</span></span><br><span class="line">	<span class="keyword">if</span>(b==<span class="number">0</span> || <span class="built_in">f</span>(b)==<span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line"><span class="comment">//	cout&lt;&lt;(a-b)*(1.0/f(b))&lt;&lt;endl;</span></span><br><span class="line">	mp_ans[n]=x+(a-b)*(<span class="number">1.0</span>/<span class="built_in">f</span>(b));</span><br><span class="line">	<span class="keyword">return</span> x+(a-b)*(<span class="number">1.0</span>/<span class="built_in">f</span>(b));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>貌似复杂度是 $\Theta(T\times \sqrt[4]{n}\times \log_2n)$ 的。不会优化，遗憾离场。</p>
+<p>$\text{Total：}100+70+0+0=170$。 $\text{rk 44}$。</p>
+<hr>
+<p>下午只见</p>
+<script type="math/tex; mode=display">\mathbf{502\ Bad\ Gateway}</script><script type="math/tex; mode=display">\rule{100pt}{0.5pt}</script><script type="math/tex; mode=display">\text{nginx}</script><p>和</p>
+<p>$\mathbf{504\ Gateway\ Time-out}$</p>
+<p>$\text{The gateway did not receive a timely response from the upstream server or application.}$</p>
+<p>$\rule{300pt}{0.5pt}$</p>
+<p>$\text{Powered by Tengine}$</p>
+<hr>
+<p><a target="_blank" rel="noopener" href="https://luogu-status.d0j1a1701.cc/">你谷日爆</a>。</p>
+<h2 id="Day-22-sim-15-（-textit-2022-10-6-sim-textit-2022-10-13-）"><a href="#Day-22-sim-15-（-textit-2022-10-6-sim-textit-2022-10-13-）" class="headerlink" title="Day -22 $\sim$ -15 （ $\textit{2022/10/6} \sim \textit{2022/10/13}$ ）"></a>Day -22 $\sim$ -15 （ $\textit{2022/10/6} \sim \textit{2022/10/13}$ ）</h2><p>摆。</p>
+<ul>
+<li>upd on $\textit{2022/10/9}$：明天学校月考，寄。</li>
+<li>upd on $\textit{2022/10/11}$：被班主任因为打扫不认真罚写检讨然后抄中学生守则了 /oh /hsh</li>
+</ul>
+<h2 id="Day-14-（-textit-2022-10-14-）"><a href="#Day-14-（-textit-2022-10-14-）" class="headerlink" title="Day -14 （ $\textit{2022/10/14}$ ）"></a>Day -14 （ $\textit{2022/10/14}$ ）</h2><p>月考年级 $\text{rk}\ 1$。</p>
+<p>滚去学 $\text{Splay}$ 了。</p>
+<p>用 $2$ 小时终于敲完过模板了。</p>
+<h2 id="Day-13（-textit-2022-10-15-）"><a href="#Day-13（-textit-2022-10-15-）" class="headerlink" title="Day -13（ $\textit{2022/10/15}$ ）"></a>Day -13（ $\textit{2022/10/15}$ ）</h2><p><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/blog/501865/splay-study-notes">Splay 学习笔记</a>。</p>
+<p>去做 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/training/2018#problems">CF 好题</a> 了。</p>
+<hr>
+<p>下午打了 <strong>【LGR-123】洛谷 10 月月赛 I &amp; CoE 挑战编程 V Div.2</strong>。</p>
+<p>A 模拟秒切（吹爆 <code>std::to_string</code> 和 <code>auto</code>）。</p>
+<p>B 不会。试着输出 $1 \sim n $ 拿了 $30 \text{ pts}$，然后口胡了个 dfs 序切掉了。</p>
+<p>C 不会，觉得 Div 2 出两道图论略显离谱。然后</p>
+<figure class="highlight python"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">python</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="number">1</span>)</span><br><span class="line"><span class="comment"># Cheat some pts plz</span></span><br></pre></td></tr></table></figure>
+<p>骗得了 $10 \text{ pts.}$</p>
+<p>D 不会，然后有理数取余也不会。然后</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    std::cin&gt;&gt;n;</span><br><span class="line">    <span class="keyword">if</span>(n==<span class="number">1</span>) std::cout&lt;&lt;<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">else</span> std::cout&lt;&lt;<span class="number">-1</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>骗得了 $8 \text{ pts.}$</p>
+<p>然后看才打了 $48\ \text{min}$，去做作业了，摆烂。</p>
+<p>$\text{Total：}100+100+10+8=218$。 $\text{rk 328}$。</p>
+<hr>
+<p>晚上随便摸了一把 <em>Stasis IN</em>，没想到就 φ 了（$+0.02$）。</p>
+<p><img src="https://s1.ax1x.com/2022/11/22/z3uL4S.jpg" alt=""></p>
+<p>几个月的怨念解除！</p>
+<hr>
+<h2 id="Day-12（-textit-2022-10-16-）"><a href="#Day-12（-textit-2022-10-16-）" class="headerlink" title="Day -12（ $\textit{2022/10/16}$ ）"></a>Day -12（ $\textit{2022/10/16}$ ）</h2><p>上午考了等级考试，考完之后觉得是 trash。</p>
+<p>考完之后摸了一把 <em>Don’t Never Around</em>，成功 4g FC，$+0.01$</p>
+<h2 id="Day-11-sim-Day-10（-textit-2022-10-17-sim-textit-2022-10-18-）"><a href="#Day-11-sim-Day-10（-textit-2022-10-17-sim-textit-2022-10-18-）" class="headerlink" title="Day -11 $\sim$ Day -10（ $\textit{2022/10/17} \sim \textit{2022/10/18}$ ）"></a>Day -11 $\sim$ Day -10（ $\textit{2022/10/17} \sim \textit{2022/10/18}$ ）</h2><p>无事发生。</p>
+<h2 id="Day-9（-textit-2022-10-19-）"><a href="#Day-9（-textit-2022-10-19-）" class="headerlink" title="Day -9（ $\textit{2022/10/19}$ ）"></a>Day -9（ $\textit{2022/10/19}$ ）</h2><p>我我我草草草草，放学回家随便摸了一把杀了 <em>DNA</em> （$+0.01$）</p>
+<p><img src="https://s1.ax1x.com/2022/11/22/z3uvcj.md.png" alt=""></p>
+<h2 id="Day-8-sim-Day-7（-textit-2022-10-20-sim-textit-2022-10-21-）"><a href="#Day-8-sim-Day-7（-textit-2022-10-20-sim-textit-2022-10-21-）" class="headerlink" title="Day -8 $\sim$ Day -7（ $\textit{2022/10/20} \sim \textit{2022/10/21}$ ）"></a>Day -8 $\sim$ Day -7（ $\textit{2022/10/20} \sim \textit{2022/10/21}$ ）</h2><p>颓废。</p>
+<h2 id="Day-6（-textit-2022-10-22-）"><a href="#Day-6（-textit-2022-10-22-）" class="headerlink" title="Day -6（ $\textit{2022/10/22}$ ）"></a>Day -6（ $\textit{2022/10/22}$ ）</h2><p>打了场 ABC，ABC 秒切，一直再做 D 和 E，然后赛时一直 WA，赛后发现一个是 dp 一个是状压 dp</p>
+<p>$\texttt{:)}$</p>
+<h2 id="Day-5（-textit-2022-10-23-）"><a href="#Day-5（-textit-2022-10-23-）" class="headerlink" title="Day -5（ $\textit{2022/10/23}$ ）"></a>Day -5（ $\textit{2022/10/23}$ ）</h2><p>上午打了 <strong>【LGR-124】洛谷 10 月 CSP-J 模拟赛 &amp; JROI R8</strong>，A 循环节，B 构造。</p>
+<p>C 想了个自以为很妙的贪心，把负数放第一个 $\texttt{[]}$，正数放最后一个 $\texttt{[]}$，然后连续整数平方和就完事了。赛后挂至 $60$。核心代码如下：</p>
+<figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">Solve</span><span class="params">()</span></span>&#123;</span><br><span class="line">	<span class="keyword">auto</span> func = [&amp;](<span class="type">int</span> l,<span class="type">int</span> r,ll k) -&gt; ll&#123;</span><br><span class="line">		ll x=<span class="number">0</span>;</span><br><span class="line">		<span class="built_in">F</span>(i,l,r) <span class="built_in">add</span>(x,(a[i]+k)*(a[i]+k)%mod2);</span><br><span class="line">		<span class="keyword">return</span> x;</span><br><span class="line">	&#125;;</span><br><span class="line">	<span class="keyword">auto</span> calc = [&amp;](ll p) -&gt; ll&#123;</span><br><span class="line">		<span class="built_in">return</span> (ll)p*(p+<span class="number">1</span>)*(<span class="number">2</span>*p+<span class="number">1</span>)/<span class="number">6</span>;</span><br><span class="line">	&#125;;</span><br><span class="line">	<span class="built_in">read</span>(n,k);</span><br><span class="line">	<span class="built_in">F</span>(i,<span class="number">1</span>,n) <span class="built_in">read</span>(a[i]);</span><br><span class="line">	<span class="type">int</span> pos=<span class="built_in">upper_bound</span>(a+<span class="number">1</span>,a+n+<span class="number">1</span>,<span class="number">-1</span>)-a;</span><br><span class="line">	<span class="keyword">if</span>(k==<span class="number">1</span>)&#123;</span><br><span class="line">		<span class="built_in">write</span>(<span class="built_in">func</span>(<span class="number">1</span>,n,<span class="number">1</span>));</span><br><span class="line">		<span class="keyword">return</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	ll ans=<span class="built_in">func</span>(<span class="number">1</span>,pos<span class="number">-1</span>,<span class="number">1</span>)%mod2*k%mod2;</span><br><span class="line">	<span class="built_in">F</span>(i,pos,n) &#123;</span><br><span class="line">		ll p=a[i]+k,q=a[i];</span><br><span class="line">		ans=(ans+<span class="built_in">calc</span>(p)-<span class="built_in">calc</span>(q))%mod2;</span><br><span class="line"><span class="comment">//		write(calc(p),&#x27; &#x27;); write(calc(q),&#x27;\n&#x27;);</span></span><br><span class="line">	&#125;</span><br><span class="line">	<span class="built_in">write</span>(ans);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>$\text{Total：}100+100+60+0=260$，$\text{rk 176}$。</p>
+<h2 id="Day-2"><a href="#Day-2" class="headerlink" title="Day -2"></a>Day -2</h2><p>JS CSP-S 取消了。（$\text{upd}$：最后并没有取消）</p>
+<script type="math/tex; mode=display">\text{AFO}</script><h1 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h1><p>终究还是错过了这次的 CSP-S 和 NOIp，话说回来，参加了也就抱个 $\text{2= or 3=}$吧（笑）。</p>
+<p>半退役状态。</p>
+<script type="math/tex; mode=display">\text{semi - AFO}</script></div>
+
+  
+    <div class="geek-article-tags">
+      
+        <a href="/tags/Travel-Notes/"><i class="fa fa-tag"></i> Travel Notes</a>
+      
+    </div>
+  
+
+  <div class="geek-license">
+    <p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议。转载请注明出处。</p>
+  </div>
+
+  <nav class="geek-prevnext">
+    
+      <a class="geek-prevnext-item" href="/2024/03/02/csp-s-2023-final-verdict/">
+        <span>上一篇</span><strong>CSP-S 2023 游记 / Final Verdict.</strong>
+      </a>
+    
+    
+      <a class="geek-prevnext-item next" href="/2024/03/02/summer-camp-2022-adverse-prelude/">
+        <span>下一篇</span><strong>2022 夏令营集训 / Adverse Prelude.</strong>
+      </a>
+    
+  </nav>
+</article>
+
+
+<section class="geek-comments">
+  <div class="geek-comments-head"><i class="fa fa-comment-dots"></i> 评论</div>
+  <div class="geek-comments-body" id="giscus-container"></div>
+</section>
+
+    </div>
+
+    <footer class="geek-footer">
+      <span>© 2026 TheSky233</span>
+      <span>站点总字数 35.4k · 阅读时长 ≈ 152 分钟</span>
+      <span>由 Hexo 驱动 · geek 主题</span>
+    </footer>
+  </div>
+
+  <aside class="geek-right">
+    
+      <div class="geek-widget">
+        <div class="geek-widget-title">文章目录</div>
+        <div class="geek-toc"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#CSP-S-2022-%E6%B8%B8%E8%AE%B0-Black-Fate"><span class="toc-text">CSP-S 2022 游记 &#x2F; Black Fate.</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%99%BB%E5%9C%BA%E4%BA%BA%E7%89%A9%E4%BB%8B%E7%BB%8D"><span class="toc-text">登场人物介绍</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%9C%81%E6%B5%81"><span class="toc-text">省流</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AD%A3%E6%96%87"><span class="toc-text">正文</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-0-%EF%BC%88-CSP-S-2022-S1%EF%BC%8C-textit-2022-9-17-%EF%BC%89"><span class="toc-text">Day 0 （ CSP-S 2022 S1，$\textit{2022&#x2F;9&#x2F;17}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-1-%EF%BC%88-CSP-S-2022-S1%EF%BC%8C-textit-2022-9-18-%EF%BC%89"><span class="toc-text">Day 1 （ CSP-S 2022 S1，$\textit{2022&#x2F;9&#x2F;18}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-39-%EF%BC%88CSP-S-2022-S2%EF%BC%8C-textit-2022-9-19-%EF%BC%89"><span class="toc-text">Day -39 （CSP-S 2022 S2，$\textit{2022&#x2F;9&#x2F;19}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-38-sim-Day-36-%EF%BC%88-textit-2022-9-20-sim-textit-2022-9-22-%EF%BC%89"><span class="toc-text">Day -38 $\sim$ Day -36 （ $\textit{2022&#x2F;9&#x2F;20} \sim \textit{2022&#x2F;9&#x2F;22}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-35-%EF%BC%88-textit-2022-9-23-%EF%BC%89"><span class="toc-text">Day -35 （ $\textit{2022&#x2F;9&#x2F;23}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-34-%EF%BC%88-textit-2022-9-24-%EF%BC%89"><span class="toc-text">Day -34 （ $\textit{2022&#x2F;9&#x2F;24}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-33-%EF%BC%88-textit-2022-9-25-%EF%BC%89"><span class="toc-text">Day -33 （ $\textit{2022&#x2F;9&#x2F;25}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-32-%EF%BC%88-textit-2022-9-26-%EF%BC%89"><span class="toc-text">Day -32 （ $\textit{2022&#x2F;9&#x2F;26}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-31-%EF%BC%88-textit-2022-9-27-%EF%BC%89"><span class="toc-text">Day -31 （ $\textit{2022&#x2F;9&#x2F;27}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-30-%EF%BC%88-textit-2022-9-28-%EF%BC%89"><span class="toc-text">Day -30 （ $\textit{2022&#x2F;9&#x2F;28}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-29-%EF%BC%88-textit-2022-9-29-%EF%BC%89"><span class="toc-text">Day -29 （ $\textit{2022&#x2F;9&#x2F;29}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-28-%EF%BC%88-textit-2022-9-30-%EF%BC%89"><span class="toc-text">Day -28 （ $\textit{2022&#x2F;9&#x2F;30}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-27-%EF%BC%88-textit-2022-10-1-%EF%BC%89"><span class="toc-text">Day -27 （ $\textit{2022&#x2F;10&#x2F;1}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-26-%EF%BC%88-textit-2022-10-2-%EF%BC%89"><span class="toc-text">Day -26 （ $\textit{2022&#x2F;10&#x2F;2}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-25-%EF%BC%88-textit-2022-10-3-%EF%BC%89"><span class="toc-text">Day -25 （ $\textit{2022&#x2F;10&#x2F;3}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-24-%EF%BC%88-textit-2022-10-4-%EF%BC%89"><span class="toc-text">Day -24 （ $\textit{2022&#x2F;10&#x2F;4}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-23-%EF%BC%88-textit-2022-10-5-%EF%BC%89"><span class="toc-text">Day -23 （ $\textit{2022&#x2F;10&#x2F;5}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-22-sim-15-%EF%BC%88-textit-2022-10-6-sim-textit-2022-10-13-%EF%BC%89"><span class="toc-text">Day -22 $\sim$ -15 （ $\textit{2022&#x2F;10&#x2F;6} \sim \textit{2022&#x2F;10&#x2F;13}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-14-%EF%BC%88-textit-2022-10-14-%EF%BC%89"><span class="toc-text">Day -14 （ $\textit{2022&#x2F;10&#x2F;14}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-13%EF%BC%88-textit-2022-10-15-%EF%BC%89"><span class="toc-text">Day -13（ $\textit{2022&#x2F;10&#x2F;15}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-12%EF%BC%88-textit-2022-10-16-%EF%BC%89"><span class="toc-text">Day -12（ $\textit{2022&#x2F;10&#x2F;16}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-11-sim-Day-10%EF%BC%88-textit-2022-10-17-sim-textit-2022-10-18-%EF%BC%89"><span class="toc-text">Day -11 $\sim$ Day -10（ $\textit{2022&#x2F;10&#x2F;17} \sim \textit{2022&#x2F;10&#x2F;18}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-9%EF%BC%88-textit-2022-10-19-%EF%BC%89"><span class="toc-text">Day -9（ $\textit{2022&#x2F;10&#x2F;19}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-8-sim-Day-7%EF%BC%88-textit-2022-10-20-sim-textit-2022-10-21-%EF%BC%89"><span class="toc-text">Day -8 $\sim$ Day -7（ $\textit{2022&#x2F;10&#x2F;20} \sim \textit{2022&#x2F;10&#x2F;21}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-6%EF%BC%88-textit-2022-10-22-%EF%BC%89"><span class="toc-text">Day -6（ $\textit{2022&#x2F;10&#x2F;22}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-5%EF%BC%88-textit-2022-10-23-%EF%BC%89"><span class="toc-text">Day -5（ $\textit{2022&#x2F;10&#x2F;23}$ ）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Day-2"><span class="toc-text">Day -2</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%90%8E%E8%AE%B0"><span class="toc-text">后记</span></a></li></ol></div>
+      </div>
+    
+
+    <div class="geek-widget geek-datecard">
+      
+      <img class="geek-datecard-art" id="geek-season-img" src="/images/seasons/winter.png" alt="">
+      <div class="geek-datecard-title" id="geek-season-title"></div>
+      <div class="geek-datecard-text" id="geek-today"></div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-cal" id="geek-cal"></div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-widget-title">常用链接</div>
+      <div class="geek-quicklinks">
+        <a href="/archives/">全部文章</a>
+        <a href="/tags/">我的标签</a>
+        <a href="/categories/">我的分类</a>
+        <a href="/2024/03/05/self-introduction/">关于我</a>
+      </div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-widget-title">标签</div>
+      <div class="geek-tagcloud">
+        
+          <a href="/tags/AFO/">AFO<sup>1</sup></a>
+        
+          <a href="/tags/Data-Structure/">Data Structure<sup>2</sup></a>
+        
+          <a href="/tags/Graph/">Graph<sup>1</sup></a>
+        
+          <a href="/tags/Introduction/">Introduction<sup>1</sup></a>
+        
+          <a href="/tags/LCT/">LCT<sup>1</sup></a>
+        
+          <a href="/tags/Math/">Math<sup>1</sup></a>
+        
+          <a href="/tags/Sort/">Sort<sup>1</sup></a>
+        
+          <a href="/tags/Splay/">Splay<sup>1</sup></a>
+        
+          <a href="/tags/Tarjan/">Tarjan<sup>1</sup></a>
+        
+          <a href="/tags/Travel-Notes/">Travel Notes<sup>10</sup></a>
+        
+          <a href="/tags/daily/">daily<sup>2</sup></a>
+        
+          <a href="/tags/song/">song<sup>1</sup></a>
+        
+          <a href="/tags/tree/">tree<sup>2</sup></a>
+        
+      </div>
+    </div>
+
+    <div class="geek-widget">
+      <div class="geek-widget-title">最新文章</div>
+      <ul class="geek-latest">
+        
+          <li>
+            <a href="/2026/08/11/northwest-trip-esoteric-order/">西北游记 / Esoteric Order</a>
+            <span>2026-08-11 · 1,984 字</span>
+          </li>
+        
+          <li>
+            <a href="/2026/05/01/mo-2025-liminal-eclipse/">2025 MO 游记 / Liminal Eclipse</a>
+            <span>2026-05-01 · 744 字</span>
+          </li>
+        
+          <li>
+            <a href="/2025/05/28/mo-2024-chsbo-2025-journey-onwards/">2024 MO &amp; 2025 CHSBO 游记 / The Journey Onwards</a>
+            <span>2025-05-28 · 1,795 字</span>
+          </li>
+        
+          <li>
+            <a href="/2024/11/30/noip-2024-lucent-historia/">NOIP 2024 游记 / Lucent Historia.</a>
+            <span>2024-11-30 · 1,330 字</span>
+          </li>
+        
+          <li>
+            <a href="/2024/11/22/csp-s-2024-extend-archive/">CSP-S 2024 游记 / Extend Archive.</a>
+            <span>2024-11-22 · 2,347 字</span>
+          </li>
+        
+          <li>
+            <a href="/2024/03/05/song-recommendation/">歌曲推荐 / Song Recommendation</a>
+            <span>2024-03-05 · 316 字</span>
+          </li>
+        
+      </ul>
+    </div>
+  </aside>
+
+</div>
+
+<div class="geek-float">
+  <button id="geek-top" title="回到顶部"><i class="fa fa-rocket"></i></button>
+  <button id="geek-theme-toggle" title="切换暗色模式"><i class="fas fa-moon"></i></button>
+  <button id="geek-bottom" title="到底部"><i class="fa fa-chevron-down"></i></button>
+</div>
+
+<script>
+  window.GEEK_CONFIG = {
+    signature: ["And in that light, I find deliverance.","Tell me, what scares you.","To wish upon a satellite.","The time is now. The story unfolds."],
+    searchIndex: '/search.json',
+    seasonBase: '/images/seasons/',
+    origin: 'https://thesky233.github.io',
+    giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
+  };
+</script>
+<script src="/js/geek.js?v=1797133209343"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      tags: 'ams'
+    },
+    svg: { fontCache: 'local' },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+</body>
+</html>
