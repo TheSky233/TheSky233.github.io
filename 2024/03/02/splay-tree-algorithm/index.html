@@ -13,16 +13,16 @@
 <meta property="og:site_name" content="TheSky233&#39;s Blog">
 <meta property="og:description" content="【学习笔记】Splay$\texttt{0x01}$ 前言Splay 树（伸展树）由 Daniel Sleator 和 Robert Tarjan 于 1985 年发明。它凭借旋转可以有 $O(\log n) $ 插入，删除等的较优秀的时间复杂度。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://cdn.luogu.com.cn/upload/image_hosting/fidn2iln.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/fidn2iln.png">
 <meta property="article:published_time" content="2024-03-01T19:52:47.000Z">
-<meta property="article:modified_time" content="2024-03-01T19:54:47.908Z">
+<meta property="article:modified_time" content="2026-12-14T02:46:11.828Z">
 <meta property="article:author" content="TheSky233">
 <meta property="article:tag" content="tree">
 <meta property="article:tag" content="Splay">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://cdn.luogu.com.cn/upload/image_hosting/fidn2iln.png">
+<meta name="twitter:image" content="https://thesky233.github.io/images/posts/fidn2iln.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797152254626">
+  <link rel="stylesheet" href="/css/geek.css?v=1797216399648">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -128,7 +128,7 @@
         
       </span>
     
-    <span><i class="fa fa-file-word"></i> 2,581 字</span>
+    <span><i class="fa fa-file-word"></i> 2,575 字</span>
     <span><i class="fa fa-clock"></i> ≈ 14 分钟</span>
   </div>
 
@@ -142,7 +142,7 @@
 </ul>
 <h2 id="texttt-0x02-如何构造一棵-Splay"><a href="#texttt-0x02-如何构造一棵-Splay" class="headerlink" title="$\texttt{0x02}$ 如何构造一棵 Splay"></a>$\texttt{0x02}$ 如何构造一棵 Splay</h2><p>我们定义一个结构体：</p>
 <figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> val(x) t[x].val</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ls(x) t[x].ch[0]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> rs(x) t[x].ch[1]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> son(x,nxt) t[x].ch[nxt]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> fa(x) t[x].fa</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> cnt(x) t[x].cnt</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> siz(x) t[x].siz</span></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">node</span>&#123;</span><br><span class="line">	<span class="type">int</span> val,fa,ch[<span class="number">2</span>],siz,cnt;</span><br><span class="line">&#125;t[N];</span><br><span class="line"><span class="type">int</span> root,tot;</span><br></pre></td></tr></table></figure>
-<p><img src="https://cdn.luogu.com.cn/upload/image_hosting/fidn2iln.png" alt=""></p>
+<p><img src="/images/posts/fidn2iln.png" alt=""></p>
 <p>其中构造一个新节点的函数长这样：</p>
 <figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">newPoint</span><span class="params">(<span class="type">int</span> val,<span class="type">int</span> fa,<span class="type">int</span> nxt)</span></span>&#123; <span class="comment">//值为val，父节点为fa，为fa的nxt儿子</span></span><br><span class="line">	tot++;</span><br><span class="line">	<span class="built_in">fa</span>(tot)=fa; <span class="built_in">cnt</span>(tot)=<span class="built_in">siz</span>(tot)=<span class="number">1</span>; <span class="built_in">val</span>(tot)=val;</span><br><span class="line">	<span class="built_in">son</span>(fa,nxt)=tot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="texttt-0x03-which-pushup-connect"><a href="#texttt-0x03-which-pushup-connect" class="headerlink" title="$\texttt{0x03}$ which / pushup / connect"></a>$\texttt{0x03}$ which / pushup / connect</h2><p>which 的作用是判断 $x$ 是其父节点的左节点（$0$）还是右节点（$1$），代码很好写：</p>
@@ -156,10 +156,10 @@
 <h2 id="texttt-0x04-rotate"><a href="#texttt-0x04-rotate" class="headerlink" title="$\texttt{0x04}$ rotate"></a>$\texttt{0x04}$ rotate</h2><p>Splay 的核心操作：旋转。</p>
 <p>放两张动图：</p>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://img-blog.csdnimg.cn/babb1808c3074a609a38b1c133d15eb8.gif">https://img-blog.csdnimg.cn/babb1808c3074a609a38b1c133d15eb8.gif</a></li>
+<li>&lt;/images/posts/babb1808c3074a609a38b1c133d15eb8.gif&gt;</li>
 </ul>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://img-blog.csdnimg.cn/ec000101379a4fe4b686ecd68b97f05a.gif">https://img-blog.csdnimg.cn/ec000101379a4fe4b686ecd68b97f05a.gif</a></li>
+<li>&lt;/images/posts/ec000101379a4fe4b686ecd68b97f05a.gif&gt;</li>
 </ul>
 <p>我们会发现：右旋时，E 节点要到 S 节点的位置上，那么 E 节点的右儿子因为它 $\ge E$ 且 $\le S$，所以只能放在 S 节点的左儿子，然后要改变 E 和 S 的父子关系。最后别忘了因为有旋转，所以要<strong>自下而上</strong>更新节点信息。</p>
 <p>左旋同理。</p>
@@ -244,7 +244,7 @@
 
     <footer class="geek-footer">
       <span>© 2026 TheSky233</span>
-      <span>站点总字数 35.8k · 阅读时长 ≈ 153 分钟</span>
+      <span>站点总字数 37.5k · 阅读时长 ≈ 159 分钟</span>
       <span>由 Hexo 驱动 · geek 主题</span>
     </footer>
   </div>
@@ -317,7 +317,7 @@
         
           <li>
             <a href="/2026/08/11/northwest-trip-esoteric-order/">西北游记 / Esoteric Order.</a>
-            <span>2026-08-11 · 2,369 字</span>
+            <span>2026-08-11 · 4,052 字</span>
           </li>
         
           <li>
@@ -366,7 +366,7 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797152255645"></script>
+<script src="/js/geek.js?v=1797216400632"></script>
 <script>
   window.MathJax = {
     tex: {

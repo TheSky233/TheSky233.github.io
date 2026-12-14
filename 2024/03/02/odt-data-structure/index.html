@@ -13,16 +13,16 @@
 <meta property="og:site_name" content="TheSky233&#39;s Blog">
 <meta property="og:description" content="【学习笔记】珂朵莉树（ODT）珂朵莉树$\tt 0x00$ 起源起源于 CodeForces 的一题 CF896C，当时出题人提供了这种做法，在随机数据下均摊复杂度比较优秀。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://cdn.luogu.com.cn/upload/image_hosting/391zp23k.png?x-oss-process=image/resize,m_lfit,h_700,w_505">
-<meta property="og:image" content="https://cdn.luogu.com.cn/upload/image_hosting/qzr3mpk1.png?x-oss-process=image/resize,m_lfit,h_500,w_355">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/391zp23k.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/qzr3mpk1.png">
 <meta property="article:published_time" content="2024-03-01T19:55:38.000Z">
-<meta property="article:modified_time" content="2024-03-01T19:56:41.376Z">
+<meta property="article:modified_time" content="2026-12-14T02:46:11.825Z">
 <meta property="article:author" content="TheSky233">
 <meta property="article:tag" content="Data Structure">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://cdn.luogu.com.cn/upload/image_hosting/391zp23k.png?x-oss-process=image/resize,m_lfit,h_700,w_505">
+<meta name="twitter:image" content="https://thesky233.github.io/images/posts/391zp23k.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797152255646">
+  <link rel="stylesheet" href="/css/geek.css?v=1797216398655">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -143,9 +143,9 @@
 </blockquote>
 <p>重载运算符 <code>&lt;</code> 的用意是让所有区间按照左端点从小到大排序。</p>
 <p>例如原数列为</p>
-<p><img src="https://cdn.luogu.com.cn/upload/image_hosting/391zp23k.png?x-oss-process=image/resize,m_lfit,h_700,w_505" alt=""></p>
+<p><img src="/images/posts/391zp23k.png" alt=""></p>
 <p>经过颜色均摊之后，形成的珂朵莉树是这样的：</p>
-<p><img src="https://cdn.luogu.com.cn/upload/image_hosting/qzr3mpk1.png?x-oss-process=image/resize,m_lfit,h_500,w_355" alt=""></p>
+<p><img src="/images/posts/qzr3mpk1.png" alt=""></p>
 <h2 id="tt-0x02-split"><a href="#tt-0x02-split" class="headerlink" title="$\tt 0x02$ split"></a>$\tt 0x02$ <strong>split</strong></h2><p>珂朵莉数核心操作：<code>split</code>，作用是以 $pos$ 为分界线，把 $[l,r]$ 分为 $[l,pos-1]$ 和 $[pos,r]$ 两段，函数的返回值是指向 $[pos,r]$ 的迭代器。</p>
 <p>为省时间且好写，<code>set&lt;node&gt;::iterator</code> 可以 <code>typedef</code> 一下或直接用 <code>auto</code>（C++14 及以后）。</p>
 <p>代码：</p>
@@ -201,7 +201,7 @@
 
     <footer class="geek-footer">
       <span>© 2026 TheSky233</span>
-      <span>站点总字数 35.8k · 阅读时长 ≈ 153 分钟</span>
+      <span>站点总字数 37.5k · 阅读时长 ≈ 159 分钟</span>
       <span>由 Hexo 驱动 · geek 主题</span>
     </footer>
   </div>
@@ -274,7 +274,7 @@
         
           <li>
             <a href="/2026/08/11/northwest-trip-esoteric-order/">西北游记 / Esoteric Order.</a>
-            <span>2026-08-11 · 2,369 字</span>
+            <span>2026-08-11 · 4,052 字</span>
           </li>
         
           <li>
@@ -323,7 +323,7 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797152256731"></script>
+<script src="/js/geek.js?v=1797216399648"></script>
 <script>
   window.MathJax = {
     tex: {

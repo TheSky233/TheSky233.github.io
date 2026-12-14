@@ -13,24 +13,24 @@
 <meta property="og:site_name" content="TheSky233&#39;s Blog">
 <meta property="og:description" content="- 前言本文主要介绍 Tarjan 算法的「强连通分量」「割点」「桥」等算法。 争取写的好懂一些。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYVyAe.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYVchd.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYVWct.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYVfjP.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYV6tH.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYVR1I.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYV29A.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/21/pSGyj2j.png">
-<meta property="og:image" content="https://s1.ax1x.com/2023/01/23/pSYkD0g.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYVyAe.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYVchd.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYVWct.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYVfjP.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYV6tH.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYVR1I.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYV29A.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSGyj2j.png">
+<meta property="og:image" content="https://thesky233.github.io/images/posts/pSYkD0g.png">
 <meta property="article:published_time" content="2024-02-29T16:32:15.000Z">
-<meta property="article:modified_time" content="2024-03-01T19:50:42.311Z">
+<meta property="article:modified_time" content="2026-12-14T02:46:11.830Z">
 <meta property="article:author" content="TheSky233">
 <meta property="article:tag" content="Tarjan">
 <meta property="article:tag" content="Graph">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://s1.ax1x.com/2023/01/23/pSYVyAe.png">
+<meta name="twitter:image" content="https://thesky233.github.io/images/posts/pSYVyAe.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797152257742">
+  <link rel="stylesheet" href="/css/geek.css?v=1797216402655">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -147,7 +147,7 @@
 <p>如果这个有向图的子图是「强连通」的，我们就称这个子图为「强连通分量」。</p>
 <p>特别的，单独一个点也算是一个强连通分量。</p>
 <p>例如下图 $^{\texttt{[1]}}$：</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVyAe"><img src="https://s1.ax1x.com/2023/01/23/pSYVyAe.png" alt="pSYVyAe.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVyAe"><img src="/images/posts/pSYVyAe.png" alt="pSYVyAe.png"></a></p>
 <p>我们发现，$\{1,3,2,4\}$ 这个子图无论从哪个节点出发，均能到达其他的节点，所以它是一个强连通分量。</p>
 <p>同理 $\{5\}\{6\}$ 单个节点独自构成一个强连通分量。</p>
 <h3 id="Tarjan"><a href="#Tarjan" class="headerlink" title="- Tarjan"></a>- Tarjan</h3><p>我们对每个节点定义两个值：$\text{dfn}_i$ 和 $\text{low}_i$。</p>
@@ -168,27 +168,27 @@
 <p>根据定义，这个强联通分量中只有一个点的 $\text{dfn}$ 值和 $\text{low}$ 相等，就是 dfs 碰到的第一个强连通分量的点，它的 $\text{low}$ 值不随其他点而影响。</p>
 <p>因此，如果 $\text{dfn}_i=\text{low}_i$，那么它和它栈上方的点共同构成一个强连通分量。</p>
 <p>总体的时间复杂度是 $\Theta(V+E)$ 的，非常优秀。</p>
-<h3 id="图解"><a href="#图解" class="headerlink" title="- 图解"></a>- 图解</h3><p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVchd"><img src="https://s1.ax1x.com/2023/01/23/pSYVchd.png" alt="pSYVchd.png"></a></p>
+<h3 id="图解"><a href="#图解" class="headerlink" title="- 图解"></a>- 图解</h3><p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVchd"><img src="/images/posts/pSYVchd.png" alt="pSYVchd.png"></a></p>
 <p>起始图，从 $1$ 开始遍历。</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVWct"><img src="https://s1.ax1x.com/2023/01/23/pSYVWct.png" alt="pSYVWct.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVWct"><img src="/images/posts/pSYVWct.png" alt="pSYVWct.png"></a></p>
 <p>顺次搜到 $3 \to 5 \to 6$，更新 $\text{dfn}$ 和 $\text{low}$，压进栈。</p>
 <p>发现 $6$ 没有可以拓展的点了。因为 $\text{dfn}_6=\text{low}_6$，所以它和它栈上面的点（即使他是栈顶）构成强连通分量。将 $6$ 及 $6$ 以上的点<strong>弹出</strong>。</p>
 <p>回溯发现 $5$ 没有可以拓展的点了。因为 $\text{dfn}_5=\text{low}_5$，所以它和它栈上面的点（即使他是栈顶）构成强连通分量。</p>
 <p>至此找到两个强连通分量：$\{5\}\{6\}$。</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVfjP"><img src="https://s1.ax1x.com/2023/01/23/pSYVfjP.png" alt="pSYVfjP.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVfjP"><img src="/images/posts/pSYVfjP.png" alt="pSYVfjP.png"></a></p>
 <p>回溯时拓展 $3$ 到 $4$，更新 $\text{dfn}$ 和 $\text{low}$，压进栈。</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYV6tH"><img src="https://s1.ax1x.com/2023/01/23/pSYV6tH.png" alt="pSYV6tH.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYV6tH"><img src="/images/posts/pSYV6tH.png" alt="pSYV6tH.png"></a></p>
 <p>回到节点 $1$，因为它被搜索过且在栈中，更新 $3$ 和 $4$ 的 $\text{low}$。</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVR1I"><img src="https://s1.ax1x.com/2023/01/23/pSYVR1I.png" alt="pSYVR1I.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYVR1I"><img src="/images/posts/pSYVR1I.png" alt="pSYVR1I.png"></a></p>
 <p>回溯 $4 \to 3 \to 1$，因为 $1$ 还能拓展，继续到 $2$，$2$ 到 $4$，更新 $\text{low}$。</p>
 <p>虽然 $2$ 没有可以拓展的点了，但是它的 $\text{dfn}_i \neq \text{low}_i$，回溯。</p>
 <p>到 $1$，发现 $\text{dfn}_i = \text{low}_i$，弹出所有点为一个强连通分量。</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYV29A"><img src="https://s1.ax1x.com/2023/01/23/pSYV29A.png" alt="pSYV29A.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYV29A"><img src="/images/posts/pSYV29A.png" alt="pSYV29A.png"></a></p>
 <p>至此，Tarjan Algorithm 结束，强连通分量为 $\{1,3,2,4\},\{5\},\{6\}$。</p>
 <h3 id="代码实现"><a href="#代码实现" class="headerlink" title="- 代码实现"></a>- 代码实现</h3><figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">int</span> N = <span class="number">2e5</span> + <span class="number">5</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> scc[N], stk[N], top, dfn[N], low[N], dfs_num, col_num;</span><br><span class="line"><span class="type">bool</span> vis[N];</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; G[N];</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">tarjan</span><span class="params">(<span class="type">int</span> u)</span></span>&#123;</span><br><span class="line">	dfn[u] = low[u] = ++dfs_num;</span><br><span class="line">	stk[++ top] = u; vis[u] = <span class="literal">true</span>;</span><br><span class="line">	<span class="keyword">for</span>(<span class="keyword">auto</span> &amp;v : G[u])&#123;</span><br><span class="line">		<span class="keyword">if</span>(!dfn[v])&#123;</span><br><span class="line">			<span class="built_in">tarjan</span>(v);</span><br><span class="line">			low[u] = <span class="built_in">min</span>(low[u], low[v]);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span> <span class="keyword">if</span>(vis[v])&#123;</span><br><span class="line">			low[u] = <span class="built_in">min</span>(low[u], dfn[v]);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">if</span>(dfn[u] == low[u])&#123;</span><br><span class="line">		vis[u] = <span class="literal">false</span>;</span><br><span class="line">		scc[u] = ++col_num;</span><br><span class="line">		<span class="keyword">while</span>(stk[top] != u)&#123;</span><br><span class="line">			scc[stk[top]] = col_num;</span><br><span class="line">			vis[stk[top--]] = <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		--top;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">	<span class="comment">// initalize graph</span></span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++)&#123;</span><br><span class="line">		<span class="keyword">if</span>(!dfn[i]) <span class="built_in">tarjan</span>(i);</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="「割边」（桥）"><a href="#「割边」（桥）" class="headerlink" title="- 「割边」（桥）"></a>- 「割边」（桥）</h2><h3 id="何为「割边」"><a href="#何为「割边」" class="headerlink" title="- 何为「割边」"></a>- 何为「割边」</h3><p>在<strong>无向图</strong>中，如果把一条边删掉，导致这个图的极大联通子图数量增加，那么这条边就叫「割边」，也称作「桥」。</p>
 <p>比如，下图：</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSGyj2j"><img src="https://s1.ax1x.com/2023/01/21/pSGyj2j.png" alt="pSGyj2j.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSGyj2j"><img src="/images/posts/pSGyj2j.png" alt="pSGyj2j.png"></a></p>
 <p>割去 $4 \leftrightarrow 5$ 这一条边后，整个图被分成了两部分，联通块数量增加。</p>
 <p>可以证明，整个图只有这一条割边。</p>
 <h3 id="Tarjan-求割边"><a href="#Tarjan-求割边" class="headerlink" title="- Tarjan 求割边"></a>- Tarjan 求割边</h3><p>我们还是来定义一下 $\text{dfn}$ 和 $\text{low}$ 的含义。</p>
@@ -209,7 +209,7 @@
 <h3 id="代码实现（以-UVA796-为例）"><a href="#代码实现（以-UVA796-为例）" class="headerlink" title="- 代码实现（以 UVA796 为例）"></a>- 代码实现（以 <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/UVA796">UVA796</a> 为例）</h3><figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">int</span> N = <span class="number">2e5</span> + <span class="number">5</span>;</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> M = <span class="number">1e6</span> + <span class="number">5</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> dfn[N], low[N], dfs_num;</span><br><span class="line"><span class="type">bool</span> bridge[M];</span><br><span class="line"></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">graph</span>&#123;</span><br><span class="line">	<span class="type">int</span> to, next;</span><br><span class="line">&#125;G[N];</span><br><span class="line"><span class="type">int</span> head[N], cnt;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">addEdge</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> v)</span></span>&#123;</span><br><span class="line">	G[++cnt] = &#123;v, head[u]&#125;; head[u] = cnt;</span><br><span class="line">&#125;</span><br><span class="line">vector&lt;pair&lt;<span class="type">int</span>,<span class="type">int</span>&gt; &gt; cut;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">tarjan</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> fa)</span></span>&#123;</span><br><span class="line">	dfn[u] = low[u] = ++dfs_num;</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = head[u]; i; i = G[i].next)&#123;</span><br><span class="line">		<span class="type">int</span> v = G[i].to;</span><br><span class="line">		<span class="keyword">if</span>(!dfn[v])&#123;</span><br><span class="line">			<span class="built_in">tarjan</span>(v, u);</span><br><span class="line">			<span class="keyword">if</span>(low[v] &gt; dfn[u])&#123;</span><br><span class="line">				bridge[i] = bridge[i ^ <span class="number">1</span>] = <span class="literal">true</span>;</span><br><span class="line">				cut.<span class="built_in">push_back</span>(&#123;<span class="built_in">min</span>(u, v), <span class="built_in">max</span>(u, v)&#125;);</span><br><span class="line">			&#125;</span><br><span class="line">			low[u] = <span class="built_in">min</span>(low[u], low[v]);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span> <span class="keyword">if</span>(v != fa)&#123;</span><br><span class="line">			low[u] = <span class="built_in">min</span>(low[u], dfn[v]);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">	<span class="keyword">while</span>(~<span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;n))</span><br><span class="line">		<span class="built_in">solve</span>();</span><br><span class="line">&#125;</span><br><span class="line">	</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span>&#123;</span><br><span class="line">	vector&lt;pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt; &gt; ().<span class="built_in">swap</span>(cut);</span><br><span class="line">	<span class="built_in">memset</span>(head, <span class="number">0</span>, (n + <span class="number">5</span>) * <span class="keyword">sizeof</span> head[<span class="number">0</span>]);</span><br><span class="line">	<span class="built_in">memset</span>(dfn, <span class="number">0</span>, (n + <span class="number">5</span>) * <span class="keyword">sizeof</span> dfn[<span class="number">0</span>]);</span><br><span class="line">	<span class="built_in">memset</span>(low, <span class="number">0</span>, (n + <span class="number">5</span>) * <span class="keyword">sizeof</span> low[<span class="number">0</span>]);</span><br><span class="line">	<span class="built_in">memset</span>(bridge, <span class="number">0</span>, (cnt + <span class="number">5</span>) * <span class="keyword">sizeof</span> bridge[<span class="number">0</span>]);</span><br><span class="line">	cnt = <span class="number">1</span>;</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++)&#123;</span><br><span class="line">		<span class="type">int</span> u, k;</span><br><span class="line">		<span class="built_in">scanf</span>(<span class="string">&quot;%d (%d)&quot;</span>, &amp;u, &amp;k); ++u;</span><br><span class="line">		<span class="keyword">for</span>(<span class="type">int</span> j = <span class="number">1</span>; j &lt;= k; j++)&#123;</span><br><span class="line">			<span class="type">int</span> v;</span><br><span class="line">			<span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;v); ++v;</span><br><span class="line">			<span class="built_in">addEdge</span>(u, v);</span><br><span class="line">			<span class="built_in">addEdge</span>(v, u);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++)&#123;</span><br><span class="line">		<span class="keyword">if</span>(!dfn[i]) <span class="built_in">tarjan</span>(i, <span class="number">0</span>);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="built_in">sort</span>(cut.<span class="built_in">begin</span>(), cut.<span class="built_in">end</span>());</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;%d critical links\n&quot;</span>, (<span class="type">int</span>)cut.<span class="built_in">size</span>());</span><br><span class="line">	<span class="keyword">for</span>(<span class="keyword">auto</span> edge: cut) <span class="built_in">printf</span>(<span class="string">&quot;%d - %d\n&quot;</span>, edge.first - <span class="number">1</span>, edge.second - <span class="number">1</span>);</span><br><span class="line">	<span class="built_in">putchar</span>(<span class="string">&#x27;\n&#x27;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="「割点」（割顶）"><a href="#「割点」（割顶）" class="headerlink" title="- 「割点」（割顶）"></a>- 「割点」（割顶）</h2><h3 id="何为「割点」"><a href="#何为「割点」" class="headerlink" title="- 何为「割点」"></a>- 何为「割点」</h3><p>在<strong>无向图</strong>中，如果把一个点及其连到他的所有边删掉，导致这个图的极大联通子图数量增加，那么这条边就叫「割点」，也称作「割顶」。</p>
 <p>例如下图：</p>
-<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYkD0g"><img src="https://s1.ax1x.com/2023/01/23/pSYkD0g.png" alt="pSYkD0g.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pSYkD0g"><img src="/images/posts/pSYkD0g.png" alt="pSYkD0g.png"></a></p>
 <p>我们看到，把 $5$ 删掉之后，整个图被分成了 $\{1,4,3,2\},\{6\}$ 两个部分，联通块数量增加，所以 $5$ 是割点。</p>
 <p>可以证明，整个图只有 $5$ 是割点。</p>
 <h3 id="Tarjan-求割点"><a href="#Tarjan-求割点" class="headerlink" title="- Tarjan 求割点"></a>- Tarjan 求割点</h3><ul>
@@ -297,7 +297,7 @@
 
     <footer class="geek-footer">
       <span>© 2026 TheSky233</span>
-      <span>站点总字数 35.8k · 阅读时长 ≈ 153 分钟</span>
+      <span>站点总字数 37.5k · 阅读时长 ≈ 159 分钟</span>
       <span>由 Hexo 驱动 · geek 主题</span>
     </footer>
   </div>
@@ -370,7 +370,7 @@
         
           <li>
             <a href="/2026/08/11/northwest-trip-esoteric-order/">西北游记 / Esoteric Order.</a>
-            <span>2026-08-11 · 2,369 字</span>
+            <span>2026-08-11 · 4,052 字</span>
           </li>
         
           <li>
@@ -419,7 +419,7 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797152258773"></script>
+<script src="/js/geek.js?v=1797216403521"></script>
 <script>
   window.MathJax = {
     tex: {
