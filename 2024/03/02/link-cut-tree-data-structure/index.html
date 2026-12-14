@@ -31,7 +31,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://thesky233.github.io/images/posts/pSVIlHH.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797216397649">
+  <link rel="stylesheet" href="/css/geek.css?v=1797217787576">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -39,6 +39,19 @@
       }
     } catch (e) {}
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      svg: { fontCache: 'local' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="/lib/mathjax/tex-svg-full.js"></script>
 <meta name="generator" content="Hexo 7.1.1"></head>
 <body>
 <div class="geek-home">
@@ -207,25 +220,25 @@
 </ul>
 <p>来几张图 $^{\texttt{[2]}}$：</p>
 <p>假设一开始实边和虚边是这么划分的：</p>
-<p><img src="/images/posts/pSVIlHH.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSVIlHH.png" alt=""></p>
 <p>那么所形成的 Splay 森林<strong>可能</strong>是这样的（绿框中为一个 Splay）：</p>
-<p><img src="/images/posts/pSVIdKS.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSVIdKS.png" alt=""></p>
 <p>现在我们要 $\text{access(N)}$，把 $\text{A} \to \text{N}$ 的路径都打通成实边，变成一颗 Splay。</p>
 <p>根据性质 3，原来有些实边要变虚（因为 $\text{A} \to \text{N}$ 的有些虚边要变实，同层只能有一条实边连向父亲）。那么原树可能要变成这样：</p>
-<p><img src="/images/posts/pSVIUv8.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSVIUv8.png" alt=""></p>
 <p>我们一步一步自底向上拉。</p>
 <p>首先 $\text{splay(N)}$，把 $\text{N}$ 转到所在 Splay 的根。</p>
 <p>因为要 <strong>以指定节点结束</strong>，所以比他深且在一颗 Splay 中的点要去除。</p>
 <p>因为性质 1，中序遍历 Splay 得到的每个点的深度序列<strong>严格递增</strong>，所以我们把 $\text{N}$ 右边的点去掉即可。即把 $\text{N} \to \text{O}$ 这条边变虚。直接把 $\text{N}$ 的右子树变空，然后让 $\text{O}$ 所在 Splay 指向 $\text{N}$ 即可。</p>
 <p>如下图：</p>
-<p><img src="/images/posts/pSVIt8P.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSVIt8P.png" alt=""></p>
 <p>接下来要打通 $\text{I} \to \text{L}$ 的边，首先找到 $\text{N}$ 所在 Splay 指向的节点 $\text{I}$，并 $\text{splay(I)}$，让 $\text{I}$ 转到其所在 Splay 的树根，这样保证它的右儿子肯定是它在原树中连的虚边（性质 1），把它的右子树置空。</p>
 <p>然后就可以连接 $\text{I} \to \text{L}$ 了，因为 $\text{L}$ 所指向的点是 $\text{I}$，把 $\text{N}$ 直接连到 $\text{I}$ 的右子树即可。</p>
-<p><img src="/images/posts/pSVINgf.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSVINgf.png" alt=""></p>
 <p>$\text{I}$ 指向 $\text{H}$，接着 $\text{splay(H)}$，把 $\text{H}$ 的右子树直接置为 $\text{I}$ 即可。</p>
-<p><img src="/images/posts/pSVIwDg.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSVIwDg.png" alt=""></p>
 <p>$\text{H}$ 指向 $\text{A}$，于是 $\text{splay(A)}$，把 $\text{A}$ 的右子树更新成 $\text{H}$。</p>
-<p><img src="/images/posts/pSZXb1H.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/pSZXb1H.png" alt=""></p>
 <p>于是 $\text{A} \to \text{N}$ 就在一个 Splay 里了，且正好中序遍历以 $\text{A}$ 开始，以 $\text{N}$ 结束。</p>
 <p>代码很简单，只需要四步：</p>
 <ol>
@@ -241,9 +254,9 @@
 <p>在介绍 $\text{makeroot}$ 前，先来回顾一下 Splay 的区间反转操作，不熟悉的可以看一下<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P3391">模板题</a>。</p>
 <h4 id="text-pushr-x"><a href="#text-pushr-x" class="headerlink" title="- $\text{pushr(x)}$"></a>- $\text{pushr(x)}$</h4><p>我们注意到，将 $[l,r]$ 这一段区间反转，相当于对于 $l \le id \le r$ 的每一个节点的左右子树<strong>自上而下</strong> 反转。</p>
 <p>引用几张图 $^{\texttt{[3]}}$：</p>
-<p><img src="/images/posts/18097.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/18097.png" alt=""></p>
 <p>这是一棵树，那么如果我们想翻转 $[2,4]$ 这个区间，只需要 $\text{splay}$ $1$ 和 $5$，使得 $5$ 的左子树都是 $&gt;1$ 且 $&lt;5$ 的（二叉平衡树的性质），于是只需要反转 $[2,4]$ 的左右子树了。</p>
-<p><img src="/images/posts/18102.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/18102.png" alt=""></p>
 <p>但在这个地方我们可以考虑打个标记，标记的存在就只在于记录现在对于当前节点应不应该翻转两个子树。</p>
 <p>接下来回到 $\text{makeroot}$。</p>
 <p>首先显然要把根节点到 $x$ 的路径打通，否则根节点和 $x$ 都不在一棵 Splay 中，谈何换根。</p>
@@ -475,19 +488,6 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797216398655"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      tags: 'ams'
-    },
-    svg: { fontCache: 'local' },
-    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-  };
-</script>
-<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+<script src="/js/geek.js?v=1797217788412"></script>
 </body>
 </html>

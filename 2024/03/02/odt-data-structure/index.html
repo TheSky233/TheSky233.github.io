@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://thesky233.github.io/images/posts/391zp23k.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797216398655">
+  <link rel="stylesheet" href="/css/geek.css?v=1797217789240">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -30,6 +30,19 @@
       }
     } catch (e) {}
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      svg: { fontCache: 'local' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="/lib/mathjax/tex-svg-full.js"></script>
 <meta name="generator" content="Hexo 7.1.1"></head>
 <body>
 <div class="geek-home">
@@ -143,9 +156,9 @@
 </blockquote>
 <p>重载运算符 <code>&lt;</code> 的用意是让所有区间按照左端点从小到大排序。</p>
 <p>例如原数列为</p>
-<p><img src="/images/posts/391zp23k.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/391zp23k.png" alt=""></p>
 <p>经过颜色均摊之后，形成的珂朵莉树是这样的：</p>
-<p><img src="/images/posts/qzr3mpk1.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/qzr3mpk1.png" alt=""></p>
 <h2 id="tt-0x02-split"><a href="#tt-0x02-split" class="headerlink" title="$\tt 0x02$ split"></a>$\tt 0x02$ <strong>split</strong></h2><p>珂朵莉数核心操作：<code>split</code>，作用是以 $pos$ 为分界线，把 $[l,r]$ 分为 $[l,pos-1]$ 和 $[pos,r]$ 两段，函数的返回值是指向 $[pos,r]$ 的迭代器。</p>
 <p>为省时间且好写，<code>set&lt;node&gt;::iterator</code> 可以 <code>typedef</code> 一下或直接用 <code>auto</code>（C++14 及以后）。</p>
 <p>代码：</p>
@@ -323,19 +336,6 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797216399648"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      tags: 'ams'
-    },
-    svg: { fontCache: 'local' },
-    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-  };
-</script>
-<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+<script src="/js/geek.js?v=1797217790063"></script>
 </body>
 </html>

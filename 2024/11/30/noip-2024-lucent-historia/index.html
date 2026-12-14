@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://thesky233.github.io/images/posts/x5gvzsbs.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797216385196">
+  <link rel="stylesheet" href="/css/geek.css?v=1797217779230">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -30,6 +30,19 @@
       }
     } catch (e) {}
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      svg: { fontCache: 'local' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="/lib/mathjax/tex-svg-full.js"></script>
 <meta name="generator" content="Hexo 7.1.1"></head>
 <body>
 <div class="geek-home">
@@ -139,7 +152,7 @@
 <span id="more"></span>
 <hr>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/article/d6kkzae7">第二视角</a> by <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/user/1038710">$\texttt{\color{Black}q\color{Red}ym110809}$</a><img src="/images/posts/x5gvzsbs.png" alt=""></li>
+<li><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/article/d6kkzae7">第二视角</a> by <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/user/1038710">$\texttt{\color{Black}q\color{Red}ym110809}$</a><img loading="lazy" src="/images/posts/x5gvzsbs.png" alt=""></li>
 </ul>
 <hr>
 <h2 id="Day-1-text-2024-11-28"><a href="#Day-1-text-2024-11-28" class="headerlink" title="Day -1$^{\text{ 2024.11.28}}$"></a>Day -1$^{\text{ 2024.11.28}}$</h2><p>做了套信心卷，不过貌似挂分挂惨了。</p>
@@ -157,7 +170,7 @@
 <li>8:20 打完缺省源，这时候 $\text{data.zip}$ 发下来了。看着 $\texttt{assign/edit/query/traverse}$ 陷入了沉思。一股图论+数据结构的味道（编辑，分配，查询都来了）。赌了一手 query 是 T1，又寄了。</li>
 <li>8:26 下发密码，密码是 $\texttt{memory@0712}$（差不多是这个忘了），好歹不是乱码了。</li>
 <li>8:40 看懂了 $\text{edit}$ 想干什么，码码码。码完了一看 $\text{edit2.out}$ 答案不对啊，沉思了半小时改了几个错，还是不对。</li>
-<li>9:10 左右怒了，想起了 <img src="/images/posts/y3dyqfnu.png" alt=""> 然后回头仔细读了遍题面，发现这玩意居然是交换$\texttt{&gt;}$<strong>相邻</strong>$\texttt{&lt;}$的字符，这下全寄了。代码全删了重来。</li>
+<li>9:10 左右怒了，想起了 <img loading="lazy" src="/images/posts/y3dyqfnu.png" alt=""> 然后回头仔细读了遍题面，发现这玩意居然是交换$\texttt{&gt;}$<strong>相邻</strong>$\texttt{&lt;}$的字符，这下全寄了。代码全删了重来。</li>
 <li>10:00 大抵上把 $n &lt; 10,\text{A,B}$ 性质全写了。$\text{C}$ 码起来有点难度就放到了一边。开 $\text{assign}$。</li>
 <li>10:10 读完，一股去年 $\text{tribool}$ 的味道。写了 $\text{A}$ 的 $\sum\limits_{i=1}^{n-1}{v\times(v-1)+1}$。然后还因为忘了上界是 $n-1$ 调了十五分钟。</li>
 <li>10:50 这个时候大致写完了 $n\leq12$ 的那部分。$\text{B}$ 的 $m=1$ 好像有说法，先放一边。</li>
@@ -337,19 +350,6 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797216386150"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      tags: 'ams'
-    },
-    svg: { fontCache: 'local' },
-    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-  };
-</script>
-<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+<script src="/js/geek.js?v=1797217780065"></script>
 </body>
 </html>

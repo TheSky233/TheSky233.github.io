@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://thesky233.github.io/images/posts/fidn2iln.png">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797216399648">
+  <link rel="stylesheet" href="/css/geek.css?v=1797217790063">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -30,6 +30,19 @@
       }
     } catch (e) {}
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      svg: { fontCache: 'local' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="/lib/mathjax/tex-svg-full.js"></script>
 <meta name="generator" content="Hexo 7.1.1"></head>
 <body>
 <div class="geek-home">
@@ -142,7 +155,7 @@
 </ul>
 <h2 id="texttt-0x02-如何构造一棵-Splay"><a href="#texttt-0x02-如何构造一棵-Splay" class="headerlink" title="$\texttt{0x02}$ 如何构造一棵 Splay"></a>$\texttt{0x02}$ 如何构造一棵 Splay</h2><p>我们定义一个结构体：</p>
 <figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> val(x) t[x].val</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ls(x) t[x].ch[0]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> rs(x) t[x].ch[1]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> son(x,nxt) t[x].ch[nxt]</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> fa(x) t[x].fa</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> cnt(x) t[x].cnt</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> siz(x) t[x].siz</span></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">node</span>&#123;</span><br><span class="line">	<span class="type">int</span> val,fa,ch[<span class="number">2</span>],siz,cnt;</span><br><span class="line">&#125;t[N];</span><br><span class="line"><span class="type">int</span> root,tot;</span><br></pre></td></tr></table></figure>
-<p><img src="/images/posts/fidn2iln.png" alt=""></p>
+<p><img loading="lazy" src="/images/posts/fidn2iln.png" alt=""></p>
 <p>其中构造一个新节点的函数长这样：</p>
 <figure class="highlight cpp"><div class="geek-code-head"><span class="geek-code-dot red"></span><span class="geek-code-dot yellow"></span><span class="geek-code-dot green"></span><span class="geek-code-lang">cpp</span></div><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">newPoint</span><span class="params">(<span class="type">int</span> val,<span class="type">int</span> fa,<span class="type">int</span> nxt)</span></span>&#123; <span class="comment">//值为val，父节点为fa，为fa的nxt儿子</span></span><br><span class="line">	tot++;</span><br><span class="line">	<span class="built_in">fa</span>(tot)=fa; <span class="built_in">cnt</span>(tot)=<span class="built_in">siz</span>(tot)=<span class="number">1</span>; <span class="built_in">val</span>(tot)=val;</span><br><span class="line">	<span class="built_in">son</span>(fa,nxt)=tot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="texttt-0x03-which-pushup-connect"><a href="#texttt-0x03-which-pushup-connect" class="headerlink" title="$\texttt{0x03}$ which / pushup / connect"></a>$\texttt{0x03}$ which / pushup / connect</h2><p>which 的作用是判断 $x$ 是其父节点的左节点（$0$）还是右节点（$1$），代码很好写：</p>
@@ -366,19 +379,6 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797216400632"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      tags: 'ams'
-    },
-    svg: { fontCache: 'local' },
-    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-  };
-</script>
-<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+<script src="/js/geek.js?v=1797217790895"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 <meta property="article:author" content="TheSky233">
 <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-  <link rel="stylesheet" href="/css/geek.css?v=1797216403521">
+  <link rel="stylesheet" href="/css/geek.css?v=1797217806111">
   <script>
     try {
       if (localStorage.getItem('geek-theme') === 'dark') {
@@ -22,6 +22,19 @@
       }
     } catch (e) {}
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      svg: { fontCache: 'local' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="/lib/mathjax/tex-svg-full.js"></script>
 <meta name="generator" content="Hexo 7.1.1"></head>
 <body>
 <div class="geek-home">
@@ -298,19 +311,6 @@
     giscus: {"repo":"TheSky233/TheSky233.github.io","repoId":"R_kgDOLZRC4w","category":"Announcements","categoryId":"DIC_kwDOLZRC484DNOsP","themeLight":"/css/giscus.css","themeDark":"/css/giscus-dark.css"}
   };
 </script>
-<script src="/js/geek.js?v=1797216404380"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      tags: 'ams'
-    },
-    svg: { fontCache: 'local' },
-    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
-  };
-</script>
-<script defer src="/lib/mathjax/tex-svg-full.js"></script>
+<script src="/js/geek.js?v=1797217807180"></script>
 </body>
 </html>
